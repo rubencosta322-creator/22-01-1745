@@ -1986,6 +1986,167 @@ async def root():
 async def health_check():
     return {"status": "healthy"}
 
+# ==================== INTERACTIVE CHART EXERCISES ====================
+
+from interactive_exercises import get_interactive_exercises, validate_click_answer
+
+class InteractiveAnswerSubmit(BaseModel):
+    user_id: str
+    exercise_id: str
+    clicked_price: float
+    clicked_time: Optional[int] = None
+
+@api_router.get("/interactive/exercises/{category_id}/level/{level}")
+async def get_interactive_level_exercises(category_id: str, level: int, user_id: Optional[str] = None):
+    """Get interactive chart exercises for a category and level"""
+    if level < 1 or level > 10:
+        raise HTTPException(status_code=400, detail="Level must be between 1 and 10")
+    
+    # Check cache first
+    cache_key = f"interactive-{category_id}-level-{level}"
+    cached = await db.interactive_exercises.find_one({"cache_key": cache_key})
+    
+    if cached and cached.get("exercises"):
+        exercises = cached["exercises"]
+    else:
+        # Generate exercises
+        exercises = get_interactive_exercises(category_id, level)
+        
+        # Cache them
+        await db.interactive_exercises.update_one(
+            {"cache_key": cache_key},
+            {"$set": {
+                "cache_key": cache_key,
+                "category_id": category_id,
+                "level": level,
+                "exercises": exercises,
+                "generated_at": datetime.now(timezone.utc).isoformat()
+            }},
+            upsert=True
+        )
+    
+    # Add user progress if user_id provided
+    if user_id:
+        progress = await db.interactive_progress.find_one({
+            "user_id": user_id,
+            "category_id": category_id
+        })
+        completed_ids = []
+        if progress:
+            level_progress = progress.get("levels", {}).get(str(level), {})
+            completed_ids = level_progress.get("completed_exercises", [])
+        
+        for ex in exercises:
+            ex["is_completed"] = ex.get("id") in completed_ids
+    
+    return exercises
+
+@api_router.post("/interactive/exercises/submit")
+async def submit_interactive_answer(data: InteractiveAnswerSubmit):
+    """Submit an answer for an interactive exercise"""
+    # Parse exercise ID to get category and level
+    parts = data.exercise_id.split("-")
+    if len(parts) < 3:
+        raise HTTPException(status_code=400, detail="Invalid exercise ID")
+    
+    category_id = parts[0]
+    level = int(parts[1][1:])  # L1 -> 1
+    
+    # Get the exercise
+    cache_key = f"interactive-{category_id}-level-{level}"
+    cached = await db.interactive_exercises.find_one({"cache_key": cache_key})
+    
+    if not cached:
+        raise HTTPException(status_code=404, detail="Exercise not found")
+    
+    exercise = next((e for e in cached["exercises"] if e["id"] == data.exercise_id), None)
+    if not exercise:
+        raise HTTPException(status_code=404, detail="Exercise not found")
+    
+    # Validate the answer
+    result = validate_click_answer(exercise, data.clicked_price, data.clicked_time)
+    
+    # Update user progress
+    user = await db.users.find_one({"id": data.user_id})
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    
+    xp_gained = 0
+    if result["is_correct"]:
+        # Get or create progress
+        progress = await db.interactive_progress.find_one({
+            "user_id": data.user_id,
+            "category_id": category_id
+        })
+        
+        if not progress:
+            progress = {
+                "user_id": data.user_id,
+                "category_id": category_id,
+                "levels": {}
+            }
+        
+        level_key = str(level)
+        if level_key not in progress.get("levels", {}):
+            progress["levels"] = progress.get("levels", {})
+            progress["levels"][level_key] = {
+                "completed": 0,
+                "completed_exercises": []
+            }
+        
+        level_progress = progress["levels"][level_key]
+        
+        # Check if not already completed
+        if data.exercise_id not in level_progress.get("completed_exercises", []):
+            level_progress["completed_exercises"] = level_progress.get("completed_exercises", []) + [data.exercise_id]
+            level_progress["completed"] = len(level_progress["completed_exercises"])
+            
+            # Award XP
+            xp_gained = exercise.get("xp_reward", 10)
+            new_xp = user["xp"] + xp_gained
+            new_level = (new_xp // 100) + 1
+            
+            await db.users.update_one(
+                {"id": data.user_id},
+                {"$set": {"xp": new_xp, "level": new_level}}
+            )
+            
+            # Save progress
+            await db.interactive_progress.update_one(
+                {"user_id": data.user_id, "category_id": category_id},
+                {"$set": progress},
+                upsert=True
+            )
+    
+    return {
+        **result,
+        "xp_gained": xp_gained,
+        "exercise_id": data.exercise_id
+    }
+
+@api_router.get("/interactive/progress/{user_id}")
+async def get_interactive_progress(user_id: str):
+    """Get user's interactive exercise progress"""
+    progress_docs = await db.interactive_progress.find({"user_id": user_id}).to_list(100)
+    
+    result = {}
+    for doc in progress_docs:
+        if "_id" in doc:
+            del doc["_id"]
+        category_id = doc.get("category_id")
+        if category_id:
+            total_completed = sum(
+                level_data.get("completed", 0)
+                for level_data in doc.get("levels", {}).values()
+            )
+            result[category_id] = {
+                "levels": doc.get("levels", {}),
+                "total_completed": total_completed,
+                "completion_percentage": (total_completed / 100) * 100
+            }
+    
+    return result
+
 # Include the router in the main app
 app.include_router(api_router)
 

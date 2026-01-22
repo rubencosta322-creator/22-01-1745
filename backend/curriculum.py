@@ -613,30 +613,32 @@ def generate_fallback_exercises(category_id: str, category_name: str, level: int
     exercises = []
     
     # Basic templates by category
+    # FORMAT: (Title, Explanation, Question, [Option A, Option B, Option C, Option D])
+    # correct_answer is set below: 0=Option A, 1=Option B, 2=Option C, 3=Option D
     templates = {
         "candlesticks": [
-            ("Bullish Candle Basics", "A bullish candle shows buyers won. The close is higher than the open.", "Which candle shows buyers were stronger?", ["Green/white candle closing high", "Red/black candle closing low", "Candle with no body", "Candle with long wick"]),
-            ("Bearish Candle Basics", "A bearish candle shows sellers won. The close is lower than the open.", "What does a red/black candle tell us?", ["Buyers dominated", "Sellers dominated", "No activity", "Market closed"]),
-            ("Candle Bodies", "The body shows the range between open and close. Bigger body = stronger move.", "A large candle body indicates:", ["Weak momentum", "Strong momentum", "No trading", "Market pause"]),
-            ("Candle Wicks", "Wicks show price rejection. Long wicks mean price was pushed back.", "A long upper wick shows:", ["Buyers rejected higher prices", "Sellers rejected lower prices", "No rejection", "Strong buying"]),
-            ("Doji Candles", "A doji has almost no body - open and close are nearly equal. It shows indecision.", "What does a doji candle represent?", ["Strong trend", "Market indecision", "Buyer victory", "Seller victory"]),
-            ("Pin Bars", "A pin bar has a long wick and small body. It shows strong rejection of a price level.", "Pin bars signal:", ["Continuation", "Potential reversal", "No change", "Consolidation"]),
-            ("Engulfing Pattern", "An engulfing candle completely covers the previous candle. It signals a potential reversal.", "A bullish engulfing pattern appears:", ["At the end of a downtrend", "At the end of an uptrend", "In consolidation only", "Never"]),
-            ("Momentum Candles", "Large body candles with small wicks show strong momentum in one direction.", "A momentum candle has:", ["Large body, small wicks", "Small body, large wicks", "Equal body and wicks", "No body"]),
-            ("Reading Multiple Candles", "Looking at candle sequences tells a story about market direction.", "Three bullish candles in a row suggest:", ["Selling pressure", "Buying pressure", "No direction", "Market close"]),
-            ("Candle Psychology", "Each candle represents a battle between buyers and sellers.", "Candles help us understand:", ["Only price", "Market sentiment and battles", "Just colors", "Time only"]),
+            ("Exercise 1", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
+            ("Exercise 2", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
+            ("Exercise 3", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
+            ("Exercise 4", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
+            ("Exercise 5", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
+            ("Exercise 6", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
+            ("Exercise 7", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
+            ("Exercise 8", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
+            ("Exercise 9", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
+            ("Exercise 10", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
         ],
         "market-structure": [
-            ("Higher Highs", "A higher high forms when price makes a new peak above the previous peak.", "Higher highs indicate:", ["Downtrend", "Uptrend", "Sideways", "No trend"]),
-            ("Higher Lows", "A higher low means the pullback didn't go as low as the previous pullback.", "In an uptrend, lows should be:", ["Lower each time", "Higher each time", "Equal", "Random"]),
-            ("Lower Highs", "A lower high forms when price fails to reach the previous peak.", "Lower highs suggest:", ["Buyers weakening", "Buyers strengthening", "No change", "Consolidation"]),
-            ("Lower Lows", "Price making lower lows shows sellers are in control.", "Lower lows confirm:", ["Uptrend", "Downtrend", "Ranging", "Reversal"]),
-            ("Swing Points", "Swing highs and lows are the turning points in price movement.", "Swing points help identify:", ["Market structure", "Only entries", "Exit only", "Nothing useful"]),
-            ("Bullish Structure", "HH + HL = Bullish. Price making higher highs and higher lows.", "Bullish structure requires:", ["LH + LL", "HH + HL", "Equal highs", "Random moves"]),
-            ("Bearish Structure", "LH + LL = Bearish. Price making lower highs and lower lows.", "Bearish structure shows:", ["Buyers winning", "Sellers winning", "No one winning", "Consolidation"]),
-            ("Structure Shifts", "When the pattern changes from bullish to bearish (or vice versa).", "Structure shifts signal:", ["Trend continuation", "Potential trend change", "Nothing important", "Market close"]),
-            ("Ranging Markets", "When price moves sideways between support and resistance.", "Ranging markets have:", ["Clear HH/HL", "Clear LH/LL", "No clear direction", "Only up moves"]),
-            ("Structure Analysis", "Combining all elements to read the overall market direction.", "Good structure analysis helps:", ["Time entries better", "Avoid trading", "Trade randomly", "Nothing"]),
+            ("Exercise 1", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
+            ("Exercise 2", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
+            ("Exercise 3", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
+            ("Exercise 4", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
+            ("Exercise 5", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
+            ("Exercise 6", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
+            ("Exercise 7", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
+            ("Exercise 8", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
+            ("Exercise 9", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
+            ("Exercise 10", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
         ]
     }
     

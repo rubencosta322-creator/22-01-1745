@@ -163,32 +163,31 @@ def get_user_response(user_doc: dict) -> UserResponse:
 
 # ==================== LESSONS DATA ====================
 
+# ==================== LESSONS DATA ====================
+# HOW TO EDIT:
+# - Each lesson has: id, level, order, title, description, content, quiz, xp_reward
+# - Quiz format: question, options (4 choices), correct (0=A, 1=B, 2=C, 3=D), explanation
+# - Levels: 1-4, each with 5 lessons (20 total)
+
 LESSONS_DATA = [
-    # Level 1 - SMC Basics
+    # ========== LEVEL 1 - SMC Basics (5 lessons) ==========
     {
         "id": "l1-1",
         "level": 1,
         "order": 1,
-        "title": "What is Smart Money?",
-        "description": "Introduction to Smart Money Concepts",
-        "content": """Smart Money Concepts (SMC) is a trading methodology that focuses on understanding how institutional traders and banks move the markets.
+        "title": "Lesson 1 Title",
+        "description": "Lesson 1 description here",
+        "content": """Lesson 1 content placed here.
 
-Unlike retail trading strategies, SMC teaches you to:
-• Identify where big players are entering positions
-• Understand market structure from an institutional perspective
-• Trade with the "smart money" instead of against it
-
-The term "Smart Money" refers to institutional investors, hedge funds, and banks who have significant capital and market influence. By learning to read their footprints in the market, you can make more informed trading decisions.""",
+Add your educational content with bullet points:
+• Point 1
+• Point 2
+• Point 3""",
         "quiz": {
-            "question": "What does 'Smart Money' refer to in SMC trading?",
-            "options": [
-                "Cryptocurrency trading",
-                "Institutional investors and banks",
-                "Day trading strategies",
-                "Technical indicators"
-            ],
-            "correct": 1,
-            "explanation": "Smart Money refers to institutional investors, hedge funds, and banks who have significant capital and influence in the markets."
+            "question": "Question placed here?",
+            "options": ["Option A", "Option B", "Option C", "Option D"],
+            "correct": 0,  # 0=A, 1=B, 2=C, 3=D
+            "explanation": "Explanation of correct answer here."
         },
         "xp_reward": 10
     },

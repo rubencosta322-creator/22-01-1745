@@ -67,7 +67,6 @@ def generate_realistic_candles(base_price: float = 100, num_candles: int = 20, v
     """Generate realistic-looking candlestick data"""
     candles = []
     current_price = base_price
-    base_time = 1704067200  # Jan 1, 2024 00:00:00 UTC
     
     for i in range(num_candles):
         # Random price movement

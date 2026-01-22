@@ -2,8 +2,8 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { createChart, CandlestickSeries } from 'lightweight-charts';
 
 /**
- * Interactive TradingView Chart Component
- * Allows users to click on chart to identify price levels, patterns, and zones
+ * Interactive TradingView Chart Component (v5 compatible)
+ * Allows users to click on chart to identify price levels
  */
 const InteractiveChart = ({ 
   candles, 
@@ -16,8 +16,8 @@ const InteractiveChart = ({
   const chartContainerRef = useRef(null);
   const chartRef = useRef(null);
   const seriesRef = useRef(null);
+  const priceLinesRef = useRef([]);
   const [clickedPrice, setClickedPrice] = useState(null);
-  const [markers, setMarkers] = useState([]);
 
   // Initialize chart
   useEffect(() => {
@@ -58,15 +58,13 @@ const InteractiveChart = ({
       rightPriceScale: {
         borderColor: '#2A2A2A',
         scaleMargins: {
-          top: 0.1,
-          bottom: 0.1,
+          top: 0.15,
+          bottom: 0.15,
         },
       },
       timeScale: {
         borderColor: '#2A2A2A',
-        timeVisible: false,
-        secondsVisible: false,
-        tickMarkFormatter: (time) => '',
+        visible: false,
       },
       handleScale: false,
       handleScroll: false,
@@ -91,6 +89,7 @@ const InteractiveChart = ({
     // Store references
     chartRef.current = chart;
     seriesRef.current = candlestickSeries;
+    priceLinesRef.current = [];
 
     // Handle resize
     const handleResize = () => {
@@ -117,84 +116,101 @@ const InteractiveChart = ({
     if (!chartRef.current || !seriesRef.current || showAnswer) return;
 
     const rect = chartContainerRef.current.getBoundingClientRect();
-    const x = event.clientX - rect.left;
     const y = event.clientY - rect.top;
 
     // Get price at click position
     const price = seriesRef.current.coordinateToPrice(y);
-    const time = chartRef.current.timeScale().coordinateToTime(x);
 
     if (price !== null) {
       setClickedPrice(price);
       
-      // Add marker at clicked position
-      const newMarker = {
-        time: time || candles[0]?.time,
-        position: 'inBar',
+      // Remove old click line
+      priceLinesRef.current.forEach(line => {
+        try {
+          seriesRef.current.removePriceLine(line);
+        } catch (e) {}
+      });
+      priceLinesRef.current = [];
+
+      // Add user's click as a price line
+      const clickLine = seriesRef.current.createPriceLine({
+        price: price,
         color: '#FBBF24',
-        shape: 'circle',
-        text: `$${price.toFixed(2)}`,
-      };
-      
-      setMarkers([newMarker]);
+        lineWidth: 2,
+        lineStyle: 0,
+        axisLabelVisible: true,
+        title: '👆 Your Answer',
+      });
+      priceLinesRef.current.push(clickLine);
       
       // Callback to parent
       if (onPriceClick) {
-        onPriceClick(price, time);
+        onPriceClick(price);
       }
     }
-  }, [candles, onPriceClick, showAnswer]);
+  }, [onPriceClick, showAnswer]);
 
-  // Show correct answer marker
+  // Show correct answer when revealed
   useEffect(() => {
-    if (!seriesRef.current || !showAnswer || !correctAnswer) return;
+    if (!seriesRef.current || !showAnswer || !correctAnswer || !candles || candles.length === 0) return;
 
-    const answerMarkers = [];
+    const candle = candles[0];
     
-    // User's click marker (if exists)
-    if (clickedPrice !== null) {
-      answerMarkers.push({
-        time: candles[0]?.time,
-        position: 'inBar',
-        color: '#FBBF24',
-        shape: 'circle',
-        text: `Your: $${clickedPrice.toFixed(2)}`,
+    // Clear any existing price lines first
+    priceLinesRef.current.forEach(line => {
+      try {
+        seriesRef.current.removePriceLine(line);
+      } catch (e) {}
+    });
+    priceLinesRef.current = [];
+
+    // Add OHLC reference lines
+    const lines = [
+      { price: candle.open, color: '#3B82F6', title: 'Open' },
+      { price: candle.high, color: '#22C55E', title: 'High' },
+      { price: candle.low, color: '#EF4444', title: 'Low' },
+      { price: candle.close, color: '#A855F7', title: 'Close' },
+    ];
+
+    lines.forEach(lineConfig => {
+      const line = seriesRef.current.createPriceLine({
+        price: lineConfig.price,
+        color: lineConfig.color,
+        lineWidth: 1,
+        lineStyle: 2,
+        axisLabelVisible: true,
+        title: lineConfig.title,
       });
+      priceLinesRef.current.push(line);
+    });
+
+    // Add correct answer line (highlighted)
+    if (correctAnswer.price) {
+      const correctLine = seriesRef.current.createPriceLine({
+        price: correctAnswer.price,
+        color: '#58CC02',
+        lineWidth: 3,
+        lineStyle: 0,
+        axisLabelVisible: true,
+        title: '✓ Correct',
+      });
+      priceLinesRef.current.push(correctLine);
     }
 
-    seriesRef.current.setMarkers(answerMarkers);
+    // Add user's answer line
+    if (clickedPrice !== null) {
+      const userLine = seriesRef.current.createPriceLine({
+        price: clickedPrice,
+        color: '#FBBF24',
+        lineWidth: 2,
+        lineStyle: 0,
+        axisLabelVisible: true,
+        title: '👆 Your Answer',
+      });
+      priceLinesRef.current.push(userLine);
+    }
 
   }, [showAnswer, correctAnswer, clickedPrice, candles]);
-
-  // Add price lines for OHLC visualization
-  useEffect(() => {
-    if (!seriesRef.current || !candles || candles.length === 0) return;
-
-    // Clear existing price lines
-    // Show reference lines when answer is shown
-    if (showAnswer && candles.length === 1) {
-      const candle = candles[0];
-      
-      // Add price lines for all OHLC values
-      const lines = [
-        { price: candle.open, color: '#3B82F6', title: 'Open', style: 2 },
-        { price: candle.high, color: '#22C55E', title: 'High', style: 2 },
-        { price: candle.low, color: '#EF4444', title: 'Low', style: 2 },
-        { price: candle.close, color: '#A855F7', title: 'Close', style: 2 },
-      ];
-
-      lines.forEach(line => {
-        seriesRef.current.createPriceLine({
-          price: line.price,
-          color: line.color,
-          lineWidth: 2,
-          lineStyle: line.style,
-          axisLabelVisible: true,
-          title: line.title,
-        });
-      });
-    }
-  }, [showAnswer, candles]);
 
   return (
     <div className="relative">
@@ -208,37 +224,41 @@ const InteractiveChart = ({
       {/* Click instruction overlay */}
       {!showAnswer && !clickedPrice && (
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div className="bg-black/60 px-4 py-2 rounded-lg">
-            <p className="text-white text-sm">👆 Click on the chart to mark your answer</p>
+          <div className="bg-black/70 px-6 py-3 rounded-xl border border-[#58CC02]/30">
+            <p className="text-white text-sm flex items-center gap-2">
+              <span className="text-xl">👆</span>
+              <span>Click on the chart to mark your answer</span>
+            </p>
           </div>
         </div>
       )}
 
-      {/* Clicked price indicator */}
+      {/* Selected price indicator */}
       {clickedPrice !== null && !showAnswer && (
-        <div className="absolute top-2 right-2 bg-[#FBBF24] px-3 py-1 rounded-lg">
-          <p className="text-black font-bold text-sm">Selected: ${clickedPrice.toFixed(2)}</p>
+        <div className="absolute top-2 right-2 bg-[#FBBF24] px-4 py-2 rounded-lg shadow-lg">
+          <p className="text-black font-bold">Selected: ${clickedPrice.toFixed(2)}</p>
         </div>
       )}
 
-      {/* Legend */}
-      {showAnswer && candles.length === 1 && (
-        <div className="absolute bottom-2 left-2 bg-black/80 px-3 py-2 rounded-lg">
-          <div className="flex flex-wrap gap-3 text-xs">
-            <span className="flex items-center gap-1">
-              <span className="w-3 h-0.5 bg-blue-500"></span>
+      {/* Legend when showing answer */}
+      {showAnswer && candles && candles.length === 1 && (
+        <div className="absolute bottom-2 left-2 bg-black/90 px-4 py-3 rounded-lg border border-gray-700">
+          <p className="text-xs text-gray-400 mb-2 font-semibold">PRICE LEVELS</p>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-1 text-xs">
+            <span className="flex items-center gap-2">
+              <span className="w-4 h-0.5 bg-blue-500"></span>
               <span className="text-blue-400">Open: ${candles[0].open.toFixed(2)}</span>
             </span>
-            <span className="flex items-center gap-1">
-              <span className="w-3 h-0.5 bg-green-500"></span>
+            <span className="flex items-center gap-2">
+              <span className="w-4 h-0.5 bg-green-500"></span>
               <span className="text-green-400">High: ${candles[0].high.toFixed(2)}</span>
             </span>
-            <span className="flex items-center gap-1">
-              <span className="w-3 h-0.5 bg-red-500"></span>
+            <span className="flex items-center gap-2">
+              <span className="w-4 h-0.5 bg-red-500"></span>
               <span className="text-red-400">Low: ${candles[0].low.toFixed(2)}</span>
             </span>
-            <span className="flex items-center gap-1">
-              <span className="w-3 h-0.5 bg-purple-500"></span>
+            <span className="flex items-center gap-2">
+              <span className="w-4 h-0.5 bg-purple-500"></span>
               <span className="text-purple-400">Close: ${candles[0].close.toFixed(2)}</span>
             </span>
           </div>

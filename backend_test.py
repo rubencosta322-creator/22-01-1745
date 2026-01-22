@@ -462,6 +462,95 @@ class TradeLingoBETest:
             self.log_test("Security Logout All", False, f"Response: {response}")
             return False
 
+    def test_interactive_exercises_get_categories(self):
+        """Test getting interactive exercise categories"""
+        success, response = self.make_request('GET', 'curriculum/categories')
+        
+        if success and isinstance(response, list) and len(response) > 0:
+            category_count = len(response)
+            candlesticks_category = next((c for c in response if c.get('id') == 'candlesticks'), None)
+            if candlesticks_category:
+                self.log_test("Interactive Categories", True, 
+                             f"Found {category_count} categories, candlesticks category exists")
+                return True
+            else:
+                self.log_test("Interactive Categories", False, "Candlesticks category not found")
+                return False
+        else:
+            self.log_test("Interactive Categories", False, f"Response: {response}")
+            return False
+
+    def test_interactive_exercises_get_levels(self):
+        """Test getting levels for candlesticks category"""
+        if not self.test_user_id:
+            self.log_test("Interactive Levels", False, "No test user ID available")
+            return False
+            
+        success, response = self.make_request('GET', f'curriculum/categories/candlesticks/levels?user_id={self.test_user_id}')
+        
+        if success and isinstance(response, list) and len(response) > 0:
+            level_count = len(response)
+            level_1 = next((l for l in response if l.get('level') == 1), None)
+            if level_1 and level_1.get('is_unlocked'):
+                self.log_test("Interactive Levels", True, 
+                             f"Found {level_count} levels, Level 1 is unlocked")
+                return True
+            else:
+                self.log_test("Interactive Levels", False, "Level 1 not found or not unlocked")
+                return False
+        else:
+            self.log_test("Interactive Levels", False, f"Response: {response}")
+            return False
+
+    def test_interactive_exercises_get_exercises(self):
+        """Test getting exercises for Level 1"""
+        if not self.test_user_id:
+            self.log_test("Interactive Exercises", False, "No test user ID available")
+            return False
+            
+        success, response = self.make_request('GET', f'interactive/exercises/candlesticks/level/1?user_id={self.test_user_id}')
+        
+        if success and isinstance(response, list) and len(response) > 0:
+            exercise_count = len(response)
+            first_exercise = response[0]
+            if 'candles' in first_exercise and 'correct_answer' in first_exercise:
+                self.test_exercise_id = first_exercise.get('id')
+                self.log_test("Interactive Exercises", True, 
+                             f"Found {exercise_count} exercises, first exercise has candles and correct_answer")
+                return True
+            else:
+                self.log_test("Interactive Exercises", False, "Exercise missing required fields")
+                return False
+        else:
+            self.log_test("Interactive Exercises", False, f"Response: {response}")
+            return False
+
+    def test_interactive_exercises_submit(self):
+        """Test submitting an exercise answer"""
+        if not self.test_user_id or not hasattr(self, 'test_exercise_id'):
+            self.log_test("Interactive Submit", False, "No test user ID or exercise ID available")
+            return False
+            
+        # Submit a test answer (price around 100.00)
+        submit_data = {
+            "user_id": self.test_user_id,
+            "exercise_id": self.test_exercise_id,
+            "clicked_price": 100.00,
+            "clicked_time": 1704067200  # Sample timestamp
+        }
+        
+        success, response = self.make_request('POST', 'interactive/exercises/submit', submit_data)
+        
+        if success and 'is_correct' in response and 'feedback' in response:
+            is_correct = response.get('is_correct', False)
+            xp_gained = response.get('xp_gained', 0)
+            self.log_test("Interactive Submit", True, 
+                         f"Answer submitted: {'Correct' if is_correct else 'Incorrect'}, XP: {xp_gained}")
+            return True
+        else:
+            self.log_test("Interactive Submit", False, f"Response: {response}")
+            return False
+
     def test_invalid_endpoints(self):
         """Test error handling for invalid endpoints"""
         # Test invalid lesson ID

@@ -610,58 +610,49 @@ async def generate_exercises_with_ai(category_id: str, category_name: str, level
 
 
 def generate_fallback_exercises(category_id: str, category_name: str, level: int) -> List[Dict]:
-    """Generate fallback exercises when AI is unavailable"""
+    """Generate fallback exercises using the curriculum data"""
     exercises = []
     
-    # Basic templates by category
-    # FORMAT: (Title, Explanation, Question, [Option A, Option B, Option C, Option D])
-    # correct_answer is set below: 0=Option A, 1=Option B, 2=Option C, 3=Option D
-    templates = {
-        "candlesticks": [
-            ("Exercise 1", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
-            ("Exercise 2", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
-            ("Exercise 3", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
-            ("Exercise 4", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
-            ("Exercise 5", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
-            ("Exercise 6", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
-            ("Exercise 7", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
-            ("Exercise 8", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
-            ("Exercise 9", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
-            ("Exercise 10", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
-        ],
-        "market-structure": [
-            ("Exercise 1", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
-            ("Exercise 2", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
-            ("Exercise 3", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
-            ("Exercise 4", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
-            ("Exercise 5", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
-            ("Exercise 6", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
-            ("Exercise 7", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
-            ("Exercise 8", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
-            ("Exercise 9", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
-            ("Exercise 10", "Explanation placed here", "Question placed here?", ["Option A", "Option B", "Option C", "Option D"]),
-        ]
-    }
+    # Get data for this category and level from CURRICULUM_DATA
+    category_data = CURRICULUM_DATA.get(category_id)
     
-    # Get templates for category or use generic
-    category_templates = templates.get(category_id, templates.get("candlesticks"))
+    if category_data and level in category_data:
+        level_data = category_data[level]
+    else:
+        # Use candlesticks level 1 as default fallback
+        level_data = CURRICULUM_DATA.get("candlesticks", {}).get(1, [])
     
     for i in range(10):
-        template = category_templates[i % len(category_templates)]
+        if i < len(level_data):
+            # Data format: (Title, Explanation, Question, [Options], correct_answer_index)
+            data = level_data[i]
+            title = data[0]
+            explanation = data[1]
+            question = data[2]
+            options = data[3]
+            correct_answer = data[4] if len(data) > 4 else 1
+        else:
+            # Fallback if not enough questions
+            title = f"Exercise {i+1}"
+            explanation = f"Level {level} concept explanation"
+            question = f"Question {i+1} for level {level}?"
+            options = ["Option A", "Option B", "Option C", "Option D"]
+            correct_answer = 1
+        
         exercises.append({
             "id": f"{category_id}-L{level}-E{i+1}",
             "exercise_number": i + 1,
             "category_id": category_id,
             "level": level,
-            "title": f"{template[0]} - Level {level}",
-            "explanation": template[1],
-            "image_description": f"Trading chart showing {template[0].lower()} concept",
-            "question": template[2],
+            "title": title,
+            "explanation": explanation,
+            "image_description": f"Trading chart showing {title.lower()} concept",
+            "question": question,
             "answer_type": "multiple_choice",
-            "options": template[3],
-            "correct_answer": 0 if i % 2 == 0 else 1,
+            "options": options,
+            "correct_answer": correct_answer,
             "feedback_correct": "Excellent! You're getting it! 🎯",
-            "feedback_wrong": f"Not quite. {template[1]}",
+            "feedback_wrong": f"Not quite. {explanation}",
             "xp_reward": 5 + (level * 2),
             "image_url": CHART_IMAGES.get(category_id, CHART_IMAGES['default'])[i % len(CHART_IMAGES.get(category_id, CHART_IMAGES['default']))]
         })

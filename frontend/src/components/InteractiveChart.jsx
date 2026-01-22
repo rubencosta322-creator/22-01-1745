@@ -40,6 +40,9 @@ const InteractiveChart = ({
         vertLines: { color: '#2A2A2A' },
         horzLines: { color: '#2A2A2A' },
       },
+      localization: {
+        locale: 'en-US',
+      },
       crosshair: {
         mode: 1,
         vertLine: {

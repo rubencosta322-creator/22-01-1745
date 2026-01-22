@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { createChart } from 'lightweight-charts';
+import { createChart, CandlestickSeries } from 'lightweight-charts';
 
 /**
  * Interactive TradingView Chart Component
@@ -71,8 +71,8 @@ const InteractiveChart = ({
       handleScroll: false,
     });
 
-    // Add candlestick series
-    const candlestickSeries = chart.addCandlestickSeries({
+    // Add candlestick series using v5 API
+    const candlestickSeries = chart.addSeries(CandlestickSeries, {
       upColor: '#58CC02',
       downColor: '#FF4B4B',
       borderDownColor: '#FF4B4B',

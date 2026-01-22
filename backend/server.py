@@ -1994,7 +1994,7 @@ class InteractiveAnswerSubmit(BaseModel):
     user_id: str
     exercise_id: str
     clicked_price: float
-    clicked_time: Optional[int] = None
+    clicked_time: Optional[str] = None
 
 @api_router.get("/interactive/exercises/{category_id}/level/{level}")
 async def get_interactive_level_exercises(category_id: str, level: int, user_id: Optional[str] = None):

@@ -70,7 +70,9 @@ const InteractiveChart = ({
       },
       localization: {
         locale: 'en-US',
-        dateFormat: 'yyyy-MM-dd',
+        dateFormat: "yyyy-MM-dd",
+      },
+      handleScale: false,
       },
       handleScroll: false,
     });

@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { createChart, CandlestickSeries } from 'lightweight-charts';
+import { createChart } from 'lightweight-charts';
 
 /**
- * Interactive TradingView Chart Component (v5 compatible)
+ * Interactive TradingView Chart Component (v4 API)
  * Allows users to click on chart to identify price levels
  */
 const InteractiveChart = ({ 
@@ -70,8 +70,8 @@ const InteractiveChart = ({
       handleScroll: false,
     });
 
-    // Add candlestick series using v5 API
-    const candlestickSeries = chart.addSeries(CandlestickSeries, {
+    // Add candlestick series using v4 API
+    const candlestickSeries = chart.addCandlestickSeries({
       upColor: '#58CC02',
       downColor: '#FF4B4B',
       borderDownColor: '#FF4B4B',
@@ -139,7 +139,7 @@ const InteractiveChart = ({
         lineWidth: 2,
         lineStyle: 0,
         axisLabelVisible: true,
-        title: '👆 Your Answer',
+        title: 'Your Answer',
       });
       priceLinesRef.current.push(clickLine);
       
@@ -192,7 +192,7 @@ const InteractiveChart = ({
         lineWidth: 3,
         lineStyle: 0,
         axisLabelVisible: true,
-        title: '✓ Correct',
+        title: 'CORRECT',
       });
       priceLinesRef.current.push(correctLine);
     }
@@ -205,7 +205,7 @@ const InteractiveChart = ({
         lineWidth: 2,
         lineStyle: 0,
         axisLabelVisible: true,
-        title: '👆 Your Answer',
+        title: 'Your Answer',
       });
       priceLinesRef.current.push(userLine);
     }

@@ -2053,10 +2053,10 @@ const MainApp = ({ user: initialUser, onLogout }) => {
     );
   }
 
-  // Exercise Screen
+  // Exercise Screen - Now using Interactive Chart Exercises
   if (selectedCategory && selectedLevel) {
     return (
-      <ExerciseScreen
+      <InteractiveExerciseScreen
         category={selectedCategory}
         level={selectedLevel}
         user={user}

@@ -31,7 +31,7 @@ CURRICULUM_STRUCTURE = {
                 "id": "market-structure",
                 "name": "Market Structure",
                 "description": "Understand how markets move through highs and lows",
-                "icon": "📈",
+                "icon": "📉",
                 "color": "#4ECDC4",
                 "order": 2
             },

@@ -46,7 +46,7 @@ const InteractiveChart = ({
           color: '#58CC02',
           width: 1,
           style: 2,
-          labelBackgroundColor: '#58CC02',
+          labelVisible: false,
         },
         horzLine: {
           color: '#58CC02',

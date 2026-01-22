@@ -599,33 +599,82 @@ const ExerciseScreen = ({ category, level, user, onBack, onComplete }) => {
           <p className="text-white text-sm font-medium text-center">{currentExercise.question}</p>
         </div>
         
-        {/* Options - 2x2 Grid with smaller letters */}
-        <div className="grid grid-cols-2 gap-2">
-          {currentExercise.options?.map((option, index) => (
-            <button
-              key={index}
-              onClick={() => handleAnswerSelect(index)}
-              disabled={showResult}
-              className={`p-2 rounded-lg text-left transition-all text-xs flex items-start gap-1.5 min-h-[50px] ${
-                showResult
-                  ? index === currentExercise.correct_answer
-                    ? 'bg-[#58CC02] text-white'
+        {/* Options - Handle both text and image options */}
+        {currentExercise.answer_type === 'image_choice' ? (
+          /* IMAGE OPTIONS - 2x2 Grid of images */
+          <div className="grid grid-cols-2 gap-2">
+            {currentExercise.options?.map((imageUrl, index) => (
+              <button
+                key={index}
+                onClick={() => handleAnswerSelect(index)}
+                disabled={showResult}
+                className={`relative rounded-lg overflow-hidden transition-all border-2 ${
+                  showResult
+                    ? index === currentExercise.correct_answer
+                      ? 'border-[#58CC02] ring-2 ring-[#58CC02]'
+                      : selectedAnswer === index
+                      ? 'border-[#FF4B4B] ring-2 ring-[#FF4B4B]'
+                      : 'border-[#2A2A2A]'
                     : selectedAnswer === index
+                    ? 'border-[#58CC02] ring-2 ring-[#58CC02]'
+                    : 'border-[#2A2A2A] hover:border-[#4A4A4A]'
+                }`}
+                data-testid={`image-option-${index}`}
+              >
+                <img 
+                  src={imageUrl} 
+                  alt={`Option ${String.fromCharCode(65 + index)}`}
+                  className="w-full h-24 object-cover"
+                />
+                <span className={`absolute top-1 left-1 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${
+                  showResult && index === currentExercise.correct_answer
+                    ? 'bg-[#58CC02] text-white'
+                    : showResult && selectedAnswer === index
                     ? 'bg-[#FF4B4B] text-white'
-                    : 'bg-[#2A2A2A] text-gray-400'
-                  : selectedAnswer === index
-                  ? 'bg-[#58CC02] text-white'
-                  : 'bg-[#2A2A2A] text-white hover:bg-[#3A3A3A]'
-              }`}
-              data-testid={`option-${index}`}
-            >
-              <span className="w-5 h-5 rounded-full bg-black/20 flex items-center justify-center text-[10px] font-bold shrink-0">
-                {String.fromCharCode(65 + index)}
-              </span>
-              <span className="line-clamp-3 leading-tight">{option}</span>
-            </button>
-          ))}
-        </div>
+                    : selectedAnswer === index
+                    ? 'bg-[#58CC02] text-white'
+                    : 'bg-black/60 text-white'
+                }`}>
+                  {String.fromCharCode(65 + index)}
+                </span>
+                {showResult && index === currentExercise.correct_answer && (
+                  <span className="absolute top-1 right-1 text-lg">✓</span>
+                )}
+                {showResult && selectedAnswer === index && index !== currentExercise.correct_answer && (
+                  <span className="absolute top-1 right-1 text-lg">✗</span>
+                )}
+              </button>
+            ))}
+          </div>
+        ) : (
+          /* TEXT OPTIONS - Original 2x2 Grid */
+          <div className="grid grid-cols-2 gap-2">
+            {currentExercise.options?.map((option, index) => (
+              <button
+                key={index}
+                onClick={() => handleAnswerSelect(index)}
+                disabled={showResult}
+                className={`p-2 rounded-lg text-left transition-all text-xs flex items-start gap-1.5 min-h-[50px] ${
+                  showResult
+                    ? index === currentExercise.correct_answer
+                      ? 'bg-[#58CC02] text-white'
+                      : selectedAnswer === index
+                      ? 'bg-[#FF4B4B] text-white'
+                      : 'bg-[#2A2A2A] text-gray-400'
+                    : selectedAnswer === index
+                    ? 'bg-[#58CC02] text-white'
+                    : 'bg-[#2A2A2A] text-white hover:bg-[#3A3A3A]'
+                }`}
+                data-testid={`option-${index}`}
+              >
+                <span className="w-5 h-5 rounded-full bg-black/20 flex items-center justify-center text-[10px] font-bold shrink-0">
+                  {String.fromCharCode(65 + index)}
+                </span>
+                <span className="line-clamp-3 leading-tight">{option}</span>
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* Feedback - Compact */}
         {showResult && (

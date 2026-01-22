@@ -340,11 +340,11 @@ const InteractiveChart = ({
   const currentDrawY = drawEnd?.y;
 
   return (
-    <div className="relative" style={{ height }}>
+    <div className="relative w-full h-full" style={{ minHeight: height === '100%' ? '100%' : height }}>
       {/* Chart container */}
       <div
         ref={chartContainerRef}
-        className="w-full h-full rounded-xl overflow-hidden"
+        className="w-full h-full overflow-hidden"
         data-testid="interactive-chart"
       />
       

@@ -2044,13 +2044,16 @@ async def get_interactive_level_exercises(category_id: str, level: int, user_id:
 @api_router.post("/interactive/exercises/submit")
 async def submit_interactive_answer(data: InteractiveAnswerSubmit):
     """Submit an answer for an interactive exercise"""
-    # Parse exercise ID to get category and level
-    parts = data.exercise_id.split("-")
-    if len(parts) < 3:
-        raise HTTPException(status_code=400, detail="Invalid exercise ID")
+    import re
     
-    category_id = parts[0]
-    level = int(parts[1][1:])  # L1 -> 1
+    # Parse exercise ID - format: category_id-L{level}-E{num}
+    # Example: smc_entry_models-L1-E1 or candlesticks-L1-E1
+    match = re.match(r'^(.+)-L(\d+)-E(\d+)$', data.exercise_id)
+    if not match:
+        raise HTTPException(status_code=400, detail=f"Invalid exercise ID format: {data.exercise_id}")
+    
+    category_id = match.group(1)
+    level = int(match.group(2))
     
     # Get the exercise
     cache_key = f"interactive-{category_id}-level-{level}"

@@ -590,7 +590,7 @@ def generate_fallback_exercises(category_id: str, category_name: str, level: int
             "feedback_correct": "Excellent! You're getting it! 🎯",
             "feedback_wrong": f"Not quite. {template[1]}",
             "xp_reward": 5 + (level * 2),
-            "image_url": CHART_IMAGES['default'][i % len(CHART_IMAGES['default'])]
+            "image_url": CHART_IMAGES.get(category_id, CHART_IMAGES['default'])[i % len(CHART_IMAGES.get(category_id, CHART_IMAGES['default']))]
         })
     
     return exercises

@@ -7,7 +7,7 @@
 #     "category_id": {
 #         level_number: [
 #             {
-#                 "title": "Question itle",
+#                 "title": "Question title",
 #                 "explanation": "What concept this tests",
 #                 "question": "Which image shows X?",
 #                 "question_image": "URL of image showing the scenario (optional)",

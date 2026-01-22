@@ -536,7 +536,7 @@ class TradeLingoBETest:
             "user_id": self.test_user_id,
             "exercise_id": self.test_exercise_id,
             "clicked_price": 100.00,
-            "clicked_time": 1704067200  # Sample timestamp
+            "clicked_time": "2024-01-01"  # Use string format as expected by API
         }
         
         success, response = self.make_request('POST', 'interactive/exercises/submit', submit_data)

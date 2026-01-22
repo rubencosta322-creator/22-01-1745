@@ -2053,10 +2053,21 @@ const MainApp = ({ user: initialUser, onLogout }) => {
     );
   }
 
-  // Exercise Screen - Now using Interactive Chart Exercises
+  // Exercise Screen - Use Interactive only for chart_practice category
   if (selectedCategory && selectedLevel) {
+    if (selectedCategory.id === 'chart_practice') {
+      return (
+        <InteractiveExerciseScreen
+          category={selectedCategory}
+          level={selectedLevel}
+          user={user}
+          onBack={handleBackToCategory}
+          onComplete={handleExerciseComplete}
+        />
+      );
+    }
     return (
-      <InteractiveExerciseScreen
+      <ExerciseScreen
         category={selectedCategory}
         level={selectedLevel}
         user={user}

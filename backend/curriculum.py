@@ -144,6 +144,20 @@ CURRICULUM_STRUCTURE = {
                 "order": 14
             }
         ]
+    },
+    "practice": {
+        "name": "Chart Practice",
+        "order": 4,
+        "categories": [
+            {
+                "id": "chart_practice",
+                "name": "Interactive Chart Training",
+                "description": "Practice identifying OHLC, swing points & patterns on real charts",
+                "icon": "📈",
+                "color": "#58CC02",
+                "order": 15
+            }
+        ]
     }
 }
 

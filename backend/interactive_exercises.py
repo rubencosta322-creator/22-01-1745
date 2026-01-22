@@ -36,7 +36,7 @@ class ClickZone(BaseModel):
 class InteractiveExercise(BaseModel):
     """Interactive chart exercise"""
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    category_id: str
+    category_id: str = "chart_practice"
     level: int
     exercise_number: int
     exercise_type: str  # "identify_price", "mark_swing", "draw_zone", "identify_pattern"
@@ -190,7 +190,7 @@ EXERCISE_SCENARIOS = {
 # EXERCISE GENERATORS BY LEVEL
 # ============================================================
 
-def generate_level_1_exercises(category_id: str) -> List[Dict]:
+def generate_level_1_exercises(category_id: str = "chart_practice") -> List[Dict]:
     """Level 1: Identify Open Price"""
     exercises = []
     scenarios = ["single_bullish", "single_bearish", "doji", "pin_bar_bullish"]
@@ -226,7 +226,7 @@ def generate_level_1_exercises(category_id: str) -> List[Dict]:
     
     return exercises[:10]
 
-def generate_level_2_exercises(category_id: str) -> List[Dict]:
+def generate_level_2_exercises(category_id: str = "chart_practice") -> List[Dict]:
     """Level 2: Identify Close Price"""
     exercises = []
     scenarios = ["single_bullish", "single_bearish", "doji", "pin_bar_bullish"]
@@ -262,7 +262,7 @@ def generate_level_2_exercises(category_id: str) -> List[Dict]:
     
     return exercises[:10]
 
-def generate_level_3_exercises(category_id: str) -> List[Dict]:
+def generate_level_3_exercises(category_id: str = "chart_practice") -> List[Dict]:
     """Level 3: Identify High and Low"""
     exercises = []
     scenarios = ["single_bullish", "single_bearish", "pin_bar_bullish", "doji"]
@@ -301,7 +301,7 @@ def generate_level_3_exercises(category_id: str) -> List[Dict]:
     
     return exercises
 
-def generate_level_4_exercises(category_id: str) -> List[Dict]:
+def generate_level_4_exercises(category_id: str = "chart_practice") -> List[Dict]:
     """Level 4: Identify all OHLC on a single candle"""
     exercises = []
     scenarios = ["single_bullish", "single_bearish", "pin_bar_bullish", "doji"]
@@ -336,7 +336,7 @@ def generate_level_4_exercises(category_id: str) -> List[Dict]:
     
     return exercises
 
-def generate_level_5_exercises(category_id: str) -> List[Dict]:
+def generate_level_5_exercises(category_id: str = "chart_practice") -> List[Dict]:
     """Level 5: Identify candle type (bullish/bearish)"""
     exercises = []
     
@@ -372,7 +372,7 @@ def generate_level_5_exercises(category_id: str) -> List[Dict]:
     
     return exercises
 
-def generate_level_6_exercises(category_id: str) -> List[Dict]:
+def generate_level_6_exercises(category_id: str = "chart_practice") -> List[Dict]:
     """Level 6: Multi-candle - Find highest/lowest point"""
     exercises = []
     scenarios = ["uptrend_3candles", "downtrend_3candles"]
@@ -416,7 +416,7 @@ def generate_level_6_exercises(category_id: str) -> List[Dict]:
     
     return exercises
 
-def generate_level_7_exercises(category_id: str) -> List[Dict]:
+def generate_level_7_exercises(category_id: str = "chart_practice") -> List[Dict]:
     """Level 7: Identify Swing Points"""
     exercises = []
     scenario = EXERCISE_SCENARIOS["swing_high_low"]
@@ -461,7 +461,7 @@ def generate_level_7_exercises(category_id: str) -> List[Dict]:
     
     return exercises
 
-def generate_level_8_exercises(category_id: str) -> List[Dict]:
+def generate_level_8_exercises(category_id: str = "chart_practice") -> List[Dict]:
     """Level 8: Identify Order Block"""
     exercises = []
     scenario = EXERCISE_SCENARIOS["order_block_bullish"]
@@ -500,7 +500,7 @@ def generate_level_8_exercises(category_id: str) -> List[Dict]:
     
     return exercises
 
-def generate_level_9_exercises(category_id: str) -> List[Dict]:
+def generate_level_9_exercises(category_id: str = "chart_practice") -> List[Dict]:
     """Level 9: Identify Fair Value Gap"""
     exercises = []
     scenario = EXERCISE_SCENARIOS["fvg_bullish"]
@@ -540,7 +540,7 @@ def generate_level_9_exercises(category_id: str) -> List[Dict]:
     
     return exercises
 
-def generate_level_10_exercises(category_id: str) -> List[Dict]:
+def generate_level_10_exercises(category_id: str = "chart_practice") -> List[Dict]:
     """Level 10: Identify BOS/CHoCH"""
     exercises = []
     
@@ -590,7 +590,7 @@ def generate_level_10_exercises(category_id: str) -> List[Dict]:
 # MAIN GENERATOR
 # ============================================================
 
-def get_interactive_exercises(category_id: str, level: int) -> List[Dict]:
+def get_interactive_exercises(category_id: str = "chart_practice", level: int) -> List[Dict]:
     """Get interactive exercises for a category and level"""
     generators = {
         1: generate_level_1_exercises,

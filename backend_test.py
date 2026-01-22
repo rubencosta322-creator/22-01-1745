@@ -622,6 +622,15 @@ class TradeLingoBETest:
         # Error handling tests
         self.test_invalid_endpoints()
         
+        print("\n🎯 Testing Interactive Exercise System:")
+        print("-" * 40)
+        
+        # Interactive exercise tests
+        self.test_interactive_exercises_get_categories()
+        self.test_interactive_exercises_get_levels()
+        self.test_interactive_exercises_get_exercises()
+        self.test_interactive_exercises_submit()
+        
         # Print summary
         print("\n" + "=" * 60)
         print(f"📊 Test Summary:")

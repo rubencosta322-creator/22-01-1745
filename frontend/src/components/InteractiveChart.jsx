@@ -68,7 +68,10 @@ const InteractiveChart = ({
         secondsVisible: false,
         tickMarkFormatter: (time) => '',
       },
-      handleScale: false,
+      localization: {
+        locale: 'en-US',
+        dateFormat: 'yyyy-MM-dd',
+      },
       handleScroll: false,
     });
 

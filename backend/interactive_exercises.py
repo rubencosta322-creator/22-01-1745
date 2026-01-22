@@ -590,7 +590,7 @@ def generate_level_10_exercises(category_id: str = "chart_practice") -> List[Dic
 # MAIN GENERATOR
 # ============================================================
 
-def get_interactive_exercises(category_id: str = "chart_practice", level: int) -> List[Dict]:
+def get_interactive_exercises(category_id: str, level: int) -> List[Dict]:
     """Get interactive exercises for a category and level"""
     generators = {
         1: generate_level_1_exercises,

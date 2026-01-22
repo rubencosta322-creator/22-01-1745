@@ -2,15 +2,18 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { createChart } from 'lightweight-charts';
 
 /**
- * Interactive TradingView Chart Component (v4 API)
- * Allows users to click on chart to identify price levels
+ * Interactive TradingView Chart Component
+ * Supports: Draw lines (price levels) OR Draw rectangles (zones)
  */
 const InteractiveChart = ({ 
   candles, 
-  onPriceClick, 
+  onPriceClick,
+  onZoneDrawn,
+  onLineDrawn,
   correctAnswer,
   showAnswer,
   targetPart,
+  drawMode = 'none',  // 'none', 'line', 'rectangle'
   height = 400 
 }) => {
   const chartContainerRef = useRef(null);
@@ -18,17 +21,22 @@ const InteractiveChart = ({
   const seriesRef = useRef(null);
   const priceLinesRef = useRef([]);
   const [clickedPrice, setClickedPrice] = useState(null);
+  
+  // Drawing state
+  const [isDrawing, setIsDrawing] = useState(false);
+  const [drawStart, setDrawStart] = useState(null);
+  const [drawEnd, setDrawEnd] = useState(null);
+  const [drawnZone, setDrawnZone] = useState(null);
+  const [drawnLine, setDrawnLine] = useState(null);
 
   // Initialize chart
   useEffect(() => {
     if (!chartContainerRef.current || !candles || candles.length === 0) return;
 
-    // Clear previous chart
     if (chartRef.current) {
       chartRef.current.remove();
     }
 
-    // Create new chart with dark theme
     const chart = createChart(chartContainerRef.current, {
       width: chartContainerRef.current.clientWidth,
       height: height,
@@ -42,9 +50,11 @@ const InteractiveChart = ({
       },
       localization: {
         locale: 'en-US',
+        dateFormat: 'yyyy-MM-dd',
+        timeFormatter: () => '',
       },
       crosshair: {
-        mode: 1,
+        mode: drawMode !== 'none' ? 0 : 1,
         vertLine: {
           color: '#58CC02',
           width: 1,
@@ -60,20 +70,18 @@ const InteractiveChart = ({
       },
       rightPriceScale: {
         borderColor: '#2A2A2A',
-        scaleMargins: {
-          top: 0.15,
-          bottom: 0.15,
-        },
+        scaleMargins: { top: 0.15, bottom: 0.15 },
       },
       timeScale: {
         borderColor: '#2A2A2A',
         visible: false,
+        timeVisible: false,
+        secondsVisible: false,
       },
       handleScale: false,
       handleScroll: false,
     });
 
-    // Add candlestick series using v4 API
     const candlestickSeries = chart.addCandlestickSeries({
       upColor: '#58CC02',
       downColor: '#FF4B4B',
@@ -83,18 +91,13 @@ const InteractiveChart = ({
       wickUpColor: '#58CC02',
     });
 
-    // Set data
     candlestickSeries.setData(candles);
-
-    // Fit content
     chart.timeScale().fitContent();
 
-    // Store references
     chartRef.current = chart;
     seriesRef.current = candlestickSeries;
     priceLinesRef.current = [];
 
-    // Handle resize
     const handleResize = () => {
       if (chartContainerRef.current && chartRef.current) {
         chartRef.current.applyOptions({
@@ -112,140 +115,350 @@ const InteractiveChart = ({
         chartRef.current = null;
       }
     };
-  }, [candles, height]);
+  }, [candles, height, drawMode]);
 
-  // Handle click on chart
-  const handleChartClick = useCallback((event) => {
-    if (!chartRef.current || !seriesRef.current || showAnswer) return;
+  // Reset drawn items when exercise changes
+  useEffect(() => {
+    setDrawnLine(null);
+    setDrawnZone(null);
+    setClickedPrice(null);
+    setIsDrawing(false);
+    setDrawStart(null);
+    setDrawEnd(null);
+  }, [candles]);
 
+  // Get price from Y coordinate
+  const getPriceFromY = useCallback((clientY) => {
+    if (!chartContainerRef.current || !seriesRef.current) return null;
+    const rect = chartContainerRef.current.getBoundingClientRect();
+    const y = clientY - rect.top;
+    return seriesRef.current.coordinateToPrice(y);
+  }, []);
+
+  // Drawing handlers for LINE mode
+  const handleLineMouseDown = useCallback((event) => {
+    if (showAnswer) return;
+    event.preventDefault();
+    
     const rect = chartContainerRef.current.getBoundingClientRect();
     const y = event.clientY - rect.top;
-
-    // Get price at click position
-    const price = seriesRef.current.coordinateToPrice(y);
-
-    if (price !== null) {
-      setClickedPrice(price);
-      
-      // Remove old click line
-      priceLinesRef.current.forEach(line => {
-        try {
-          seriesRef.current.removePriceLine(line);
-        } catch (e) {}
-      });
-      priceLinesRef.current = [];
-
-      // Add user's click as a price line
-      const clickLine = seriesRef.current.createPriceLine({
-        price: price,
-        color: '#FBBF24',
-        lineWidth: 2,
-        lineStyle: 0,
-        axisLabelVisible: true,
-        title: 'Your Answer',
-      });
-      priceLinesRef.current.push(clickLine);
-      
-      // Callback to parent
-      if (onPriceClick) {
-        onPriceClick(price);
-      }
-    }
-  }, [onPriceClick, showAnswer]);
-
-  // Show correct answer when revealed
-  useEffect(() => {
-    if (!seriesRef.current || !showAnswer || !correctAnswer || !candles || candles.length === 0) return;
-
-    const candle = candles[0];
+    const price = getPriceFromY(event.clientY);
     
-    // Clear any existing price lines first
+    setIsDrawing(true);
+    setDrawStart({ y, price });
+    setDrawEnd({ y, price });
+    setDrawnLine(null);
+  }, [showAnswer, getPriceFromY]);
+
+  const handleLineMouseMove = useCallback((event) => {
+    if (!isDrawing || !drawStart) return;
+    event.preventDefault();
+    
+    const rect = chartContainerRef.current.getBoundingClientRect();
+    const y = event.clientY - rect.top;
+    const price = getPriceFromY(event.clientY);
+    
+    setDrawEnd({ y, price });
+  }, [isDrawing, drawStart, getPriceFromY]);
+
+  const handleLineMouseUp = useCallback((event) => {
+    if (!isDrawing) return;
+    event.preventDefault();
+    
+    const price = getPriceFromY(event.clientY);
+    
+    if (price !== null) {
+      setDrawnLine({ price });
+      if (onLineDrawn) onLineDrawn({ price });
+      if (onPriceClick) onPriceClick(price);
+    }
+    
+    setIsDrawing(false);
+  }, [isDrawing, getPriceFromY, onLineDrawn, onPriceClick]);
+
+  // Drawing handlers for RECTANGLE mode
+  const handleRectMouseDown = useCallback((event) => {
+    if (showAnswer) return;
+    event.preventDefault();
+    
+    const rect = chartContainerRef.current.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    const price = getPriceFromY(event.clientY);
+    
+    setIsDrawing(true);
+    setDrawStart({ x, y, price });
+    setDrawEnd({ x, y, price });
+    setDrawnZone(null);
+  }, [showAnswer, getPriceFromY]);
+
+  const handleRectMouseMove = useCallback((event) => {
+    if (!isDrawing || !drawStart) return;
+    event.preventDefault();
+    
+    const rect = chartContainerRef.current.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    const price = getPriceFromY(event.clientY);
+    
+    setDrawEnd({ x, y, price });
+  }, [isDrawing, drawStart, getPriceFromY]);
+
+  const handleRectMouseUp = useCallback((event) => {
+    if (!isDrawing || !drawStart) return;
+    event.preventDefault();
+    
+    const endPrice = getPriceFromY(event.clientY);
+    
+    if (drawStart.price !== null && endPrice !== null) {
+      const zone = {
+        high: Math.max(drawStart.price, endPrice),
+        low: Math.min(drawStart.price, endPrice),
+      };
+      
+      setDrawnZone(zone);
+      if (onZoneDrawn) onZoneDrawn(zone);
+    }
+    
+    setIsDrawing(false);
+  }, [isDrawing, drawStart, getPriceFromY, onZoneDrawn]);
+
+  // Show correct answer
+  useEffect(() => {
+    if (!seriesRef.current || !showAnswer || !correctAnswer || !candles?.length) return;
+
     priceLinesRef.current.forEach(line => {
-      try {
-        seriesRef.current.removePriceLine(line);
-      } catch (e) {}
+      try { seriesRef.current.removePriceLine(line); } catch (e) {}
     });
     priceLinesRef.current = [];
 
-    // Add OHLC reference lines
-    const lines = [
-      { price: candle.open, color: '#3B82F6', title: 'Open' },
-      { price: candle.high, color: '#22C55E', title: 'High' },
-      { price: candle.low, color: '#EF4444', title: 'Low' },
-      { price: candle.close, color: '#A855F7', title: 'Close' },
-    ];
-
-    lines.forEach(lineConfig => {
-      const line = seriesRef.current.createPriceLine({
-        price: lineConfig.price,
-        color: lineConfig.color,
-        lineWidth: 1,
-        lineStyle: 2,
+    // Zone answer (FVG, OB)
+    if (correctAnswer.price_high && correctAnswer.price_low) {
+      const topLine = seriesRef.current.createPriceLine({
+        price: correctAnswer.price_high,
+        color: '#58CC02',
+        lineWidth: 2,
+        lineStyle: 0,
         axisLabelVisible: true,
-        title: lineConfig.title,
+        title: 'Zone Top',
       });
-      priceLinesRef.current.push(line);
-    });
-
-    // Add correct answer line (highlighted)
-    if (correctAnswer.price) {
+      priceLinesRef.current.push(topLine);
+      
+      const bottomLine = seriesRef.current.createPriceLine({
+        price: correctAnswer.price_low,
+        color: '#58CC02',
+        lineWidth: 2,
+        lineStyle: 0,
+        axisLabelVisible: true,
+        title: 'Zone Bottom',
+      });
+      priceLinesRef.current.push(bottomLine);
+    } 
+    // Single price answer
+    else if (correctAnswer.price) {
       const correctLine = seriesRef.current.createPriceLine({
         price: correctAnswer.price,
         color: '#58CC02',
         lineWidth: 3,
         lineStyle: 0,
         axisLabelVisible: true,
-        title: 'CORRECT',
+        title: '✓ CORRECT',
       });
       priceLinesRef.current.push(correctLine);
+
+      // Show user's line
+      if (drawnLine) {
+        const userLine = seriesRef.current.createPriceLine({
+          price: drawnLine.price,
+          color: '#FBBF24',
+          lineWidth: 2,
+          lineStyle: 0,
+          axisLabelVisible: true,
+          title: 'Your Line',
+        });
+        priceLinesRef.current.push(userLine);
+      }
     }
 
-    // Add user's answer line
-    if (clickedPrice !== null) {
-      const userLine = seriesRef.current.createPriceLine({
-        price: clickedPrice,
-        color: '#FBBF24',
-        lineWidth: 2,
-        lineStyle: 0,
-        axisLabelVisible: true,
-        title: 'Your Answer',
+    // Show OHLC for single candle
+    if (candles.length === 1 && !correctAnswer.price_high) {
+      const candle = candles[0];
+      [
+        { price: candle.open, color: '#3B82F6', title: 'Open' },
+        { price: candle.high, color: '#22C55E', title: 'High' },
+        { price: candle.low, color: '#EF4444', title: 'Low' },
+        { price: candle.close, color: '#A855F7', title: 'Close' },
+      ].forEach(cfg => {
+        const line = seriesRef.current.createPriceLine({
+          price: cfg.price,
+          color: cfg.color,
+          lineWidth: 1,
+          lineStyle: 2,
+          axisLabelVisible: true,
+          title: cfg.title,
+        });
+        priceLinesRef.current.push(line);
       });
-      priceLinesRef.current.push(userLine);
     }
+  }, [showAnswer, correctAnswer, drawnLine, candles]);
 
-  }, [showAnswer, correctAnswer, clickedPrice, candles]);
+  // Get Y coordinate for price
+  const getYForPrice = useCallback((price) => {
+    if (!seriesRef.current) return null;
+    return seriesRef.current.priceToCoordinate(price);
+  }, []);
+
+  // Calculate drawing rectangle
+  const getDrawRect = () => {
+    if (!drawStart || !drawEnd) return null;
+    return {
+      left: Math.min(drawStart.x, drawEnd.x),
+      top: Math.min(drawStart.y, drawEnd.y),
+      width: Math.abs(drawEnd.x - drawStart.x),
+      height: Math.abs(drawEnd.y - drawStart.y),
+    };
+  };
+
+  const drawRect = getDrawRect();
+  const currentDrawY = drawEnd?.y;
 
   return (
-    <div className="relative">
+    <div className="relative" style={{ height }}>
+      {/* Chart container */}
       <div
         ref={chartContainerRef}
-        className="w-full rounded-xl overflow-hidden cursor-crosshair"
-        onClick={handleChartClick}
+        className="w-full h-full rounded-xl overflow-hidden"
         data-testid="interactive-chart"
       />
       
-      {/* Click instruction overlay */}
-      {!showAnswer && !clickedPrice && (
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+      {/* LINE drawing overlay */}
+      {drawMode === 'line' && !showAnswer && (
+        <div
+          className="absolute inset-0 cursor-crosshair"
+          style={{ zIndex: 10 }}
+          onMouseDown={handleLineMouseDown}
+          onMouseMove={handleLineMouseMove}
+          onMouseUp={handleLineMouseUp}
+          onMouseLeave={handleLineMouseUp}
+        >
+          {/* Drawing line preview */}
+          {isDrawing && currentDrawY && (
+            <div
+              className="absolute left-0 right-0 border-t-2 border-dashed border-[#FBBF24] pointer-events-none"
+              style={{ top: currentDrawY }}
+            >
+              <span className="absolute right-2 -top-6 text-xs font-bold text-[#FBBF24] bg-black/80 px-2 py-1 rounded">
+                ${drawEnd?.price?.toFixed(2)}
+              </span>
+            </div>
+          )}
+          
+          {/* Drawn line display */}
+          {drawnLine && !isDrawing && (
+            <div
+              className="absolute left-0 right-0 border-t-3 border-[#FBBF24] pointer-events-none"
+              style={{ 
+                top: getYForPrice(drawnLine.price),
+                borderTopWidth: '3px',
+                boxShadow: '0 0 10px rgba(251, 191, 36, 0.5)'
+              }}
+            >
+              <span className="absolute left-2 -top-6 text-xs font-bold text-[#FBBF24] bg-black/80 px-2 py-1 rounded">
+                Your Line: ${drawnLine.price.toFixed(2)}
+              </span>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* RECTANGLE drawing overlay */}
+      {drawMode === 'rectangle' && !showAnswer && (
+        <div
+          className="absolute inset-0 cursor-crosshair"
+          style={{ zIndex: 10 }}
+          onMouseDown={handleRectMouseDown}
+          onMouseMove={handleRectMouseMove}
+          onMouseUp={handleRectMouseUp}
+          onMouseLeave={handleRectMouseUp}
+        >
+          {/* Drawing rectangle preview */}
+          {isDrawing && drawRect && (
+            <div
+              className="absolute border-2 border-[#58CC02] bg-[#58CC02]/30 pointer-events-none"
+              style={{
+                left: drawRect.left,
+                top: drawRect.top,
+                width: drawRect.width,
+                height: drawRect.height,
+              }}
+            />
+          )}
+          
+          {/* Drawn zone display */}
+          {drawnZone && !isDrawing && (
+            <div
+              className="absolute left-12 right-12 border-2 border-[#FBBF24] bg-[#FBBF24]/30 pointer-events-none"
+              style={{
+                top: getYForPrice(drawnZone.high),
+                height: Math.abs(
+                  (getYForPrice(drawnZone.low) || 0) - 
+                  (getYForPrice(drawnZone.high) || 0)
+                ),
+              }}
+            >
+              <span className="absolute top-1 left-2 text-xs font-bold text-[#FBBF24] bg-black/80 px-2 py-1 rounded">
+                Your Zone: ${drawnZone.low.toFixed(2)} - ${drawnZone.high.toFixed(2)}
+              </span>
+            </div>
+          )}
+        </div>
+      )}
+      
+      {/* Instruction overlay */}
+      {!showAnswer && !drawnLine && !drawnZone && !isDrawing && (
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none" style={{ zIndex: 20 }}>
           <div className="bg-black/70 px-6 py-3 rounded-xl border border-[#58CC02]/30">
             <p className="text-white text-sm flex items-center gap-2">
-              <span className="text-xl">👆</span>
-              <span>Click on the chart to mark your answer</span>
+              {drawMode === 'rectangle' ? (
+                <>
+                  <span className="text-xl">✏️</span>
+                  <span>Click and drag to draw the zone</span>
+                </>
+              ) : drawMode === 'line' ? (
+                <>
+                  <span className="text-xl">📏</span>
+                  <span>Click and drag to draw a line at the price level</span>
+                </>
+              ) : (
+                <>
+                  <span className="text-xl">👆</span>
+                  <span>Click on the chart to mark your answer</span>
+                </>
+              )}
             </p>
           </div>
         </div>
       )}
 
-      {/* Selected price indicator */}
-      {clickedPrice !== null && !showAnswer && (
-        <div className="absolute top-2 right-2 bg-[#FBBF24] px-4 py-2 rounded-lg shadow-lg">
-          <p className="text-black font-bold">Selected: ${clickedPrice.toFixed(2)}</p>
+      {/* Drawn line indicator */}
+      {drawnLine && !showAnswer && drawMode === 'line' && (
+        <div className="absolute top-2 right-2 bg-[#FBBF24] px-4 py-2 rounded-lg shadow-lg" style={{ zIndex: 30 }}>
+          <p className="text-black font-bold">Line at: ${drawnLine.price.toFixed(2)}</p>
         </div>
       )}
 
-      {/* Legend when showing answer */}
-      {showAnswer && candles && candles.length === 1 && (
-        <div className="absolute bottom-2 left-2 bg-black/90 px-4 py-3 rounded-lg border border-gray-700">
+      {/* Drawn zone indicator */}
+      {drawnZone && !showAnswer && drawMode === 'rectangle' && (
+        <div className="absolute top-2 right-2 bg-[#58CC02] px-4 py-2 rounded-lg shadow-lg" style={{ zIndex: 30 }}>
+          <p className="text-black font-bold text-sm">
+            Zone: ${drawnZone.low.toFixed(2)} - ${drawnZone.high.toFixed(2)}
+          </p>
+        </div>
+      )}
+
+      {/* Legend for single candle */}
+      {showAnswer && candles?.length === 1 && !correctAnswer?.price_high && (
+        <div className="absolute bottom-2 left-2 bg-black/90 px-4 py-3 rounded-lg border border-gray-700" style={{ zIndex: 30 }}>
           <p className="text-xs text-gray-400 mb-2 font-semibold">PRICE LEVELS</p>
           <div className="grid grid-cols-2 gap-x-6 gap-y-1 text-xs">
             <span className="flex items-center gap-2">
@@ -263,6 +476,23 @@ const InteractiveChart = ({
             <span className="flex items-center gap-2">
               <span className="w-4 h-0.5 bg-purple-500"></span>
               <span className="text-purple-400">Close: ${candles[0].close.toFixed(2)}</span>
+            </span>
+          </div>
+        </div>
+      )}
+
+      {/* FVG zone legend */}
+      {showAnswer && correctAnswer?.price_high && (
+        <div className="absolute bottom-2 left-2 bg-black/90 px-4 py-3 rounded-lg border border-gray-700" style={{ zIndex: 30 }}>
+          <p className="text-xs text-gray-400 mb-2 font-semibold">CORRECT ZONE</p>
+          <div className="text-xs space-y-1">
+            <span className="flex items-center gap-2">
+              <span className="w-4 h-0.5 bg-green-500"></span>
+              <span className="text-green-400">Top: ${correctAnswer.price_high.toFixed(2)}</span>
+            </span>
+            <span className="flex items-center gap-2">
+              <span className="w-4 h-0.5 bg-green-500"></span>
+              <span className="text-green-400">Bottom: ${correctAnswer.price_low.toFixed(2)}</span>
             </span>
           </div>
         </div>

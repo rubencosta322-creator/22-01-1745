@@ -1995,6 +1995,8 @@ class InteractiveAnswerSubmit(BaseModel):
     exercise_id: str
     clicked_price: float
     clicked_time: Optional[str] = None
+    zone_high: Optional[float] = None  # For FVG drawing
+    zone_low: Optional[float] = None   # For FVG drawing
 
 @api_router.get("/interactive/exercises/{category_id}/level/{level}")
 async def get_interactive_level_exercises(category_id: str, level: int, user_id: Optional[str] = None):
@@ -2066,8 +2068,14 @@ async def submit_interactive_answer(data: InteractiveAnswerSubmit):
     if not exercise:
         raise HTTPException(status_code=404, detail="Exercise not found")
     
-    # Validate the answer
-    result = validate_click_answer(exercise, data.clicked_price, data.clicked_time)
+    # Validate the answer (with optional zone data for FVG)
+    result = validate_click_answer(
+        exercise, 
+        data.clicked_price, 
+        data.clicked_time,
+        zone_high=data.zone_high,
+        zone_low=data.zone_low
+    )
     
     # Update user progress
     user = await db.users.find_one({"id": data.user_id})

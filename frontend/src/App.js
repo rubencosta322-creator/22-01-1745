@@ -491,7 +491,6 @@ const ExerciseScreen = ({ category, level, user, onBack, onComplete }) => {
       const response = await axios.get(
         `${API}/curriculum/categories/${category.id}/levels/${level.level}/exercises?user_id=${user.id}`
       );
-      // Find first incomplete exercise
       const exerciseList = response.data;
       const firstIncomplete = exerciseList.findIndex(ex => !ex.is_completed);
       setExercises(exerciseList);
@@ -539,7 +538,6 @@ const ExerciseScreen = ({ category, level, user, onBack, onComplete }) => {
       setSelectedAnswer(null);
       setShowResult(false);
     } else {
-      // Level complete
       onComplete(sessionXP);
     }
   };
@@ -547,16 +545,16 @@ const ExerciseScreen = ({ category, level, user, onBack, onComplete }) => {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-screen bg-[#0A0A0A]">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#58CC02]"></div>
+        <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-[#58CC02]"></div>
       </div>
     );
   }
 
   if (!currentExercise) {
     return (
-      <div className="min-h-screen bg-[#0A0A0A] flex items-center justify-center">
+      <div className="h-screen bg-[#0A0A0A] flex items-center justify-center">
         <div className="text-center">
-          <p className="text-white text-lg mb-4">No exercises available</p>
+          <p className="text-white mb-4">No exercises available</p>
           <button onClick={onBack} className="text-[#58CC02]">Go Back</button>
         </div>
       </div>
@@ -566,126 +564,120 @@ const ExerciseScreen = ({ category, level, user, onBack, onComplete }) => {
   const isCorrect = selectedAnswer === currentExercise.correct_answer;
 
   return (
-    <div className="min-h-screen bg-[#0A0A0A]" data-testid="exercise-screen">
-      {/* Header */}
-      <div className="bg-[#1A1A1A] p-4 sticky top-0 z-10">
-        <div className="flex items-center gap-4 mb-3">
-          <button onClick={onBack} className="text-white" data-testid="exercise-back-btn">
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-          <div className="flex-1">
-            <div className="h-2 bg-[#2A2A2A] rounded-full overflow-hidden">
-              <div 
-                className="h-full bg-[#58CC02] transition-all duration-300"
-                style={{ width: `${progress}%` }}
-              />
-            </div>
+    <div className="h-screen bg-[#0A0A0A] flex flex-col overflow-hidden" data-testid="exercise-screen">
+      {/* Compact Header */}
+      <div className="bg-[#1A1A1A] px-4 py-2 flex items-center gap-3 shrink-0">
+        <button onClick={onBack} className="text-white hover:text-gray-300" data-testid="exercise-back-btn">
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+        <div className="flex-1">
+          <div className="h-1.5 bg-[#2A2A2A] rounded-full overflow-hidden">
+            <div className="h-full bg-[#58CC02] transition-all" style={{ width: `${progress}%` }} />
           </div>
-          <span className="text-white text-sm font-medium">
-            {currentIndex + 1}/{exercises.length}
-          </span>
         </div>
-        <div className="flex items-center justify-between">
-          <span className="text-gray-400 text-sm">{category.name} • Level {level.level}</span>
-          <span className="text-[#FF9600] text-sm font-medium">+{sessionXP} XP</span>
-        </div>
+        <span className="text-white text-xs font-medium">{currentIndex + 1}/{exercises.length}</span>
+        <span className="text-[#FF9600] text-xs font-medium">+{sessionXP} XP</span>
       </div>
 
-      {/* Exercise Content */}
-      <div className="p-4">
-        {/* Image - Square format, no cropping */}
-        {currentExercise.image_url && (
-          <div className="mb-4 rounded-xl overflow-hidden bg-[#1A1A1A] flex items-center justify-center">
-            <img 
-              src={currentExercise.image_url} 
-              alt={currentExercise.title}
-              className="w-full h-auto max-h-80 object-contain"
-            />
+      {/* Main Content - Flex layout */}
+      <div className="flex-1 flex flex-col p-3 gap-2 min-h-0 overflow-hidden">
+        {/* Top Row: Image + Question Side by Side */}
+        <div className="flex gap-3 min-h-0 flex-1">
+          {/* Image */}
+          {currentExercise.image_url && (
+            <div className="w-1/3 shrink-0 rounded-lg overflow-hidden bg-[#1A1A1A] flex items-center justify-center">
+              <img 
+                src={currentExercise.image_url} 
+                alt={currentExercise.title}
+                className="w-full h-full object-contain max-h-[200px]"
+              />
+            </div>
+          )}
+          
+          {/* Question & Options */}
+          <div className={`flex flex-col gap-2 min-w-0 ${currentExercise.image_url ? 'flex-1' : 'w-full'}`}>
+            {/* Question */}
+            <div className="bg-[#1A1A1A] rounded-lg p-3">
+              <p className="text-white text-sm font-medium">{currentExercise.question}</p>
+            </div>
+            
+            {/* Options - 2x2 Grid */}
+            <div className="grid grid-cols-2 gap-2 flex-1">
+              {currentExercise.options?.map((option, index) => (
+                <button
+                  key={index}
+                  onClick={() => handleAnswerSelect(index)}
+                  disabled={showResult}
+                  className={`p-2 rounded-lg text-left transition-all text-sm ${
+                    showResult
+                      ? index === currentExercise.correct_answer
+                        ? 'bg-[#58CC02] text-white'
+                        : selectedAnswer === index
+                        ? 'bg-[#FF4B4B] text-white'
+                        : 'bg-[#2A2A2A] text-gray-400'
+                      : selectedAnswer === index
+                      ? 'bg-[#58CC02] text-white'
+                      : 'bg-[#2A2A2A] text-white hover:bg-[#3A3A3A]'
+                  }`}
+                  data-testid={`option-${index}`}
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="w-6 h-6 rounded-full bg-black/20 flex items-center justify-center text-xs font-bold shrink-0">
+                      {String.fromCharCode(65 + index)}
+                    </span>
+                    <span className="line-clamp-2">{option}</span>
+                  </div>
+                </button>
+              ))}
+            </div>
           </div>
-        )}
-
-        {/* Title & Explanation */}
-        <h2 className="text-xl font-bold text-white mb-2">{currentExercise.title}</h2>
-        <p className="text-gray-400 mb-4">{currentExercise.explanation}</p>
-
-        {/* Question */}
-        <div className="bg-[#1A1A1A] rounded-xl p-4 mb-4">
-          <p className="text-white text-lg font-medium">{currentExercise.question}</p>
         </div>
 
-        {/* Options */}
-        <div className="space-y-3 mb-6">
-          {currentExercise.options?.map((option, index) => (
-            <button
-              key={index}
-              onClick={() => handleAnswerSelect(index)}
-              disabled={showResult}
-              className={`w-full p-4 rounded-xl text-left transition-all ${
-                showResult
-                  ? index === currentExercise.correct_answer
-                    ? 'bg-[#58CC02] text-white'
-                    : selectedAnswer === index
-                    ? 'bg-[#FF4B4B] text-white'
-                    : 'bg-[#2A2A2A] text-gray-400'
-                  : selectedAnswer === index
-                  ? 'bg-[#58CC02] text-white'
-                  : 'bg-[#2A2A2A] text-white hover:bg-[#3A3A3A]'
-              }`}
-              data-testid={`option-${index}`}
-            >
-              <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded-full bg-black/20 flex items-center justify-center font-bold">
-                  {String.fromCharCode(65 + index)}
-                </span>
-                <span>{option}</span>
-              </div>
-            </button>
-          ))}
-        </div>
-
-        {/* Feedback */}
+        {/* Feedback - Compact */}
         {showResult && (
-          <div className={`p-4 rounded-xl mb-4 ${isCorrect ? 'bg-[#2D5016]' : 'bg-[#4B1A1A]'}`}>
-            <div className="flex items-center gap-2 mb-2">
+          <div className={`p-3 rounded-lg shrink-0 ${isCorrect ? 'bg-[#2D5016]' : 'bg-[#4B1A1A]'}`}>
+            <div className="flex items-center gap-2">
               {isCorrect ? (
                 <>
-                  <span className="text-2xl">🎯</span>
-                  <span className="text-white font-bold">Correct!</span>
+                  <span className="text-xl">🎯</span>
+                  <span className="text-white font-bold text-sm">Correct!</span>
                 </>
               ) : (
                 <>
-                  <span className="text-2xl">😅</span>
-                  <span className="text-white font-bold">Not quite!</span>
+                  <span className="text-xl">😅</span>
+                  <span className="text-white font-bold text-sm">Not quite!</span>
                 </>
               )}
+              <span className="text-gray-300 text-xs flex-1 truncate">
+                {isCorrect ? currentExercise.feedback_correct : currentExercise.feedback_wrong}
+              </span>
             </div>
-            <p className="text-gray-300 text-sm">
-              {isCorrect ? currentExercise.feedback_correct : currentExercise.feedback_wrong}
-            </p>
           </div>
         )}
 
         {/* Action Button */}
-        {!showResult ? (
-          <button
-            onClick={handleSubmit}
-            disabled={selectedAnswer === null || submitting}
-            className="w-full bg-[#58CC02] text-white font-bold py-4 rounded-xl disabled:opacity-50"
-            data-testid="submit-answer-btn"
-          >
-            {submitting ? 'Checking...' : 'Check Answer'}
-          </button>
-        ) : (
-          <button
-            onClick={handleNext}
-            className="w-full bg-[#58CC02] text-white font-bold py-4 rounded-xl"
-            data-testid="next-exercise-btn"
-          >
-            {currentIndex < exercises.length - 1 ? 'Continue' : 'Complete Level'}
-          </button>
-        )}
+        <div className="shrink-0">
+          {!showResult ? (
+            <button
+              onClick={handleSubmit}
+              disabled={selectedAnswer === null || submitting}
+              className="w-full bg-[#58CC02] text-white font-bold py-3 rounded-xl disabled:opacity-50"
+              data-testid="submit-answer-btn"
+            >
+              {submitting ? 'Checking...' : 'Check Answer'}
+            </button>
+          ) : (
+            <button
+              onClick={handleNext}
+              className="w-full bg-[#58CC02] text-white font-bold py-3 rounded-xl"
+              data-testid="next-exercise-btn"
+            >
+              {currentIndex < exercises.length - 1 ? 'Continue' : 'Complete Level'}
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );

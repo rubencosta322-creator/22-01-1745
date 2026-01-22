@@ -693,12 +693,52 @@ def get_interactive_exercises(category_id: str, level: int) -> List[Dict]:
     return generator(category_id, level)
 
 
-def validate_click_answer(exercise: Dict, clicked_price: float, clicked_time: Optional[str] = None) -> Dict:
-    """Validate user's click answer"""
+def validate_click_answer(exercise: Dict, clicked_price: float, clicked_time: Optional[str] = None, zone_high: Optional[float] = None, zone_low: Optional[float] = None) -> Dict:
+    """Validate user's click answer or drawn zone"""
     correct = exercise["correct_answer"]
     tolerance = exercise.get("tolerance", 1.0)
     
-    # Get target price (handle zones with high/low)
+    # Handle zone drawing (for FVG exercises)
+    if zone_high is not None and zone_low is not None and "price_high" in correct and "price_low" in correct:
+        # Check zone overlap
+        correct_high = correct["price_high"]
+        correct_low = correct["price_low"]
+        
+        # Calculate overlap percentage
+        overlap_top = min(zone_high, correct_high)
+        overlap_bottom = max(zone_low, correct_low)
+        overlap = max(0, overlap_top - overlap_bottom)
+        
+        correct_zone_size = correct_high - correct_low
+        user_zone_size = zone_high - zone_low
+        
+        # Calculate accuracy based on overlap
+        if overlap > 0:
+            overlap_ratio = overlap / correct_zone_size
+            size_ratio = min(user_zone_size, correct_zone_size) / max(user_zone_size, correct_zone_size)
+            accuracy = (overlap_ratio * 0.7 + size_ratio * 0.3) * 100
+            is_correct = accuracy >= 50  # 50% overlap = correct
+        else:
+            accuracy = 0
+            is_correct = False
+        
+        target_price = (correct_high + correct_low) / 2
+        
+        if is_correct:
+            feedback = f"✅ Great zone! The {correct.get('label', 'FVG')} is ${correct_low:.2f} - ${correct_high:.2f}"
+        else:
+            feedback = f"❌ Not quite. The {correct.get('label', 'FVG')} is ${correct_low:.2f} - ${correct_high:.2f}. You drew ${zone_low:.2f} - ${zone_high:.2f}"
+        
+        return {
+            "is_correct": is_correct,
+            "feedback": feedback,
+            "correct_price": target_price,
+            "clicked_price": clicked_price,
+            "accuracy": round(accuracy, 1),
+            "explanation": exercise.get("explanation", "")
+        }
+    
+    # Get target price (handle zones with high/low for click mode)
     if "price_high" in correct and "price_low" in correct:
         # For zones (OB, FVG), check if click is within the zone
         if correct["price_low"] <= clicked_price <= correct["price_high"]:

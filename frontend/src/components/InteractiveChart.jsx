@@ -64,8 +64,9 @@ const InteractiveChart = ({
       },
       timeScale: {
         borderColor: '#2A2A2A',
-        timeVisible: true,
+        timeVisible: false,
         secondsVisible: false,
+        tickMarkFormatter: (time) => '',
       },
       handleScale: false,
       handleScroll: false,

@@ -195,30 +195,16 @@ Add your educational content with bullet points:
         "id": "l1-2",
         "level": 1,
         "order": 2,
-        "title": "Market Structure Basics",
-        "description": "Understanding highs and lows",
-        "content": """Market structure is the foundation of SMC trading. It helps you understand the overall direction of the market.
+        "title": "Lesson 2 Title",
+        "description": "Lesson 2 description here",
+        "content": """Lesson 2 content placed here.
 
-Key Concepts:
-• Higher Highs (HH): Price makes a new high above the previous high
-• Higher Lows (HL): Price makes a low above the previous low
-• Lower Highs (LH): Price makes a high below the previous high
-• Lower Lows (LL): Price makes a low below the previous low
-
-Bullish Structure: HH + HL pattern indicates an uptrend
-Bearish Structure: LH + LL pattern indicates a downtrend
-
-Understanding structure helps you trade in the direction of the dominant trend.""",
+Add your educational content here.""",
         "quiz": {
-            "question": "What pattern indicates a bullish market structure?",
-            "options": [
-                "Lower Highs and Lower Lows",
-                "Higher Highs and Higher Lows",
-                "Equal Highs and Equal Lows",
-                "Random price movement"
-            ],
-            "correct": 1,
-            "explanation": "Higher Highs (HH) and Higher Lows (HL) indicate a bullish market structure, showing an uptrend."
+            "question": "Question 2 placed here?",
+            "options": ["Option A", "Option B", "Option C", "Option D"],
+            "correct": 0,
+            "explanation": "Explanation for question 2 here."
         },
         "xp_reward": 10
     },
@@ -226,32 +212,16 @@ Understanding structure helps you trade in the direction of the dominant trend."
         "id": "l1-3",
         "level": 1,
         "order": 3,
-        "title": "Break of Structure (BOS)",
-        "description": "Identifying trend continuation",
-        "content": """Break of Structure (BOS) is a key concept that confirms trend continuation.
+        "title": "Lesson 3 Title",
+        "description": "Lesson 3 description here",
+        "content": """Lesson 3 content placed here.
 
-What is BOS?
-A BOS occurs when price breaks through a significant swing point in the direction of the trend:
-• Bullish BOS: Price breaks above a previous high
-• Bearish BOS: Price breaks below a previous low
-
-Why is BOS important?
-1. Confirms the trend is still intact
-2. Shows institutional order flow
-3. Provides entry opportunities after the break
-
-Trading with BOS:
-After a BOS, look for a pullback to enter in the direction of the break. This gives you a better risk-reward ratio.""",
+Add your educational content here.""",
         "quiz": {
-            "question": "What does a Bullish Break of Structure indicate?",
-            "options": [
-                "Trend is reversing to bearish",
-                "Trend continuation to the upside",
-                "Market is ranging",
-                "Time to exit all trades"
-            ],
-            "correct": 1,
-            "explanation": "A Bullish BOS occurs when price breaks above a previous high, confirming the uptrend is continuing."
+            "question": "Question 3 placed here?",
+            "options": ["Option A", "Option B", "Option C", "Option D"],
+            "correct": 0,
+            "explanation": "Explanation for question 3 here."
         },
         "xp_reward": 10
     },
@@ -259,36 +229,16 @@ After a BOS, look for a pullback to enter in the direction of the break. This gi
         "id": "l1-4",
         "level": 1,
         "order": 4,
-        "title": "Change of Character (ChoCH)",
-        "description": "Spotting trend reversals",
-        "content": """Change of Character (ChoCH) signals a potential trend reversal.
+        "title": "Lesson 4 Title",
+        "description": "Lesson 4 description here",
+        "content": """Lesson 4 content placed here.
 
-What is ChoCH?
-ChoCH occurs when the market breaks structure against the current trend:
-• Bullish ChoCH: In a downtrend, price breaks above a previous high
-• Bearish ChoCH: In an uptrend, price breaks below a previous low
-
-ChoCH vs BOS:
-• BOS = Trend continuation
-• ChoCH = Potential trend reversal
-
-How to trade ChoCH:
-1. Identify the current trend
-2. Wait for price to break against the trend
-3. Look for confirmation (multiple ChoCH or follow-through)
-4. Enter on pullback after ChoCH
-
-ChoCH gives you early entry into new trends before they fully develop.""",
+Add your educational content here.""",
         "quiz": {
-            "question": "When does a Bearish Change of Character occur?",
-            "options": [
-                "When price breaks above resistance",
-                "When price breaks below a low in an uptrend",
-                "When price consolidates",
-                "When volume increases"
-            ],
-            "correct": 1,
-            "explanation": "A Bearish ChoCH occurs when price breaks below a previous low while in an uptrend, signaling a potential reversal."
+            "question": "Question 4 placed here?",
+            "options": ["Option A", "Option B", "Option C", "Option D"],
+            "correct": 0,
+            "explanation": "Explanation for question 4 here."
         },
         "xp_reward": 10
     },
@@ -296,73 +246,33 @@ ChoCH gives you early entry into new trends before they fully develop.""",
         "id": "l1-5",
         "level": 1,
         "order": 5,
-        "title": "Swing Points",
-        "description": "Identifying key price levels",
-        "content": """Swing points are crucial reference levels in SMC trading.
+        "title": "Lesson 5 Title",
+        "description": "Lesson 5 description here",
+        "content": """Lesson 5 content placed here.
 
-Types of Swing Points:
-• Swing High: A peak where price reverses downward
-• Swing Low: A trough where price reverses upward
-
-Identifying Valid Swings:
-A valid swing typically has:
-1. At least 2-3 candles on each side
-2. Clear rejection from the level
-3. Significance in the overall structure
-
-Why Swing Points Matter:
-1. They act as support and resistance
-2. They define market structure
-3. They're targets for liquidity hunts
-4. They help identify BOS and ChoCH
-
-Practice identifying swings on different timeframes to improve your market structure analysis.""",
+Add your educational content here.""",
         "quiz": {
-            "question": "What characterizes a valid swing high?",
-            "options": [
-                "A single candle spike",
-                "A peak with price reversing downward, typically with 2-3 candles on each side",
-                "The highest price ever reached",
-                "A gap in price"
-            ],
-            "correct": 1,
-            "explanation": "A valid swing high is a peak where price reverses downward, typically confirmed by having 2-3 candles on each side."
+            "question": "Question 5 placed here?",
+            "options": ["Option A", "Option B", "Option C", "Option D"],
+            "correct": 0,
+            "explanation": "Explanation for question 5 here."
         },
         "xp_reward": 15
     },
-    # Level 2 - Order Blocks & Zones
     {
         "id": "l2-1",
         "level": 2,
         "order": 1,
-        "title": "What are Order Blocks?",
-        "description": "Understanding institutional footprints",
-        "content": """Order Blocks (OB) are specific candle formations that represent areas where institutions placed large orders.
+        "title": "Lesson 6 Title",
+        "description": "Lesson 6 description here",
+        "content": """Lesson 6 content placed here.
 
-What is an Order Block?
-An Order Block is the last opposing candle before a significant move:
-• Bullish OB: Last bearish candle before a strong bullish move
-• Bearish OB: Last bullish candle before a strong bearish move
-
-Why do Order Blocks form?
-1. Institutions can't fill large orders at once
-2. They break orders into smaller pieces
-3. Price often returns to these areas to fill remaining orders
-
-Characteristics of valid Order Blocks:
-• Creates a Break of Structure
-• Has displacement (strong momentum after)
-• Located at key structural levels""",
+Add your educational content here.""",
         "quiz": {
-            "question": "What is a Bullish Order Block?",
-            "options": [
-                "A green candle at resistance",
-                "The last bearish candle before a strong bullish move",
-                "Multiple bullish candles in a row",
-                "A breakout candle"
-            ],
-            "correct": 1,
-            "explanation": "A Bullish Order Block is the last bearish (red) candle before a significant bullish move, representing institutional buying."
+            "question": "Question 6 placed here?",
+            "options": ["Option A", "Option B", "Option C", "Option D"],
+            "correct": 0,
+            "explanation": "Explanation for question 6 here."
         },
         "xp_reward": 15
     },
@@ -370,39 +280,16 @@ Characteristics of valid Order Blocks:
         "id": "l2-2",
         "level": 2,
         "order": 2,
-        "title": "Trading Order Blocks",
-        "description": "Entry and exit strategies",
-        "content": """Now let's learn how to trade Order Blocks effectively.
+        "title": "Lesson 7 Title",
+        "description": "Lesson 7 description here",
+        "content": """Lesson 7 content placed here.
 
-Entry Strategies:
-1. Aggressive: Enter when price touches the OB
-2. Conservative: Wait for rejection/confirmation at the OB
-3. Refined: Use lower timeframe confirmation
-
-Order Block Zones:
-• High of the OB: First area of interest
-• 50% of OB: Optimal entry zone
-• Low of OB: Last line of defense
-
-Risk Management:
-• Stop Loss: Below/above the Order Block
-• Take Profit: Previous swing high/low or opposing OB
-
-Tips for Success:
-1. Trade OBs in the direction of the trend
-2. Look for OBs that created structure breaks
-3. Fresh (untested) OBs are more reliable
-4. Higher timeframe OBs are more significant""",
+Add your educational content here.""",
         "quiz": {
-            "question": "Where is the optimal entry zone in an Order Block?",
-            "options": [
-                "At the high of the Order Block",
-                "At the 50% level of the Order Block",
-                "Below the Order Block",
-                "Anywhere within the Order Block"
-            ],
-            "correct": 1,
-            "explanation": "The 50% level of an Order Block is considered the optimal entry zone, offering the best risk-reward ratio."
+            "question": "Question 7 placed here?",
+            "options": ["Option A", "Option B", "Option C", "Option D"],
+            "correct": 0,
+            "explanation": "Explanation for question 7 here."
         },
         "xp_reward": 15
     },
@@ -410,38 +297,16 @@ Tips for Success:
         "id": "l2-3",
         "level": 2,
         "order": 3,
-        "title": "Fair Value Gaps (FVG)",
-        "description": "Imbalances in price",
-        "content": """Fair Value Gaps (FVGs) represent imbalances in price that the market often revisits.
+        "title": "Lesson 8 Title",
+        "description": "Lesson 8 description here",
+        "content": """Lesson 8 content placed here.
 
-What is an FVG?
-An FVG is a gap between three candles where:
-• The wick of candle 1 doesn't overlap with the wick of candle 3
-• The middle candle (candle 2) creates the gap
-
-Types of FVGs:
-• Bullish FVG: Gap during upward movement
-• Bearish FVG: Gap during downward movement
-
-Why do FVGs matter?
-1. They show rapid institutional movement
-2. Price often returns to "fill" these gaps
-3. They act as support/resistance zones
-
-FVG Trading:
-• Use FVGs as entry zones
-• Combine with Order Blocks for confluence
-• Expect partial or full fills of the gap""",
+Add your educational content here.""",
         "quiz": {
-            "question": "What creates a Fair Value Gap?",
-            "options": [
-                "A single large candle",
-                "Two candles of the same color",
-                "A gap between candle 1's wick and candle 3's wick",
-                "A breakout of resistance"
-            ],
-            "correct": 2,
-            "explanation": "An FVG is created when the wick of candle 1 doesn't overlap with the wick of candle 3, leaving a gap in price."
+            "question": "Question 8 placed here?",
+            "options": ["Option A", "Option B", "Option C", "Option D"],
+            "correct": 0,
+            "explanation": "Explanation for question 8 here."
         },
         "xp_reward": 15
     },
@@ -449,40 +314,16 @@ FVG Trading:
         "id": "l2-4",
         "level": 2,
         "order": 4,
-        "title": "Supply and Demand Zones",
-        "description": "Institutional trading ranges",
-        "content": """Supply and Demand zones are areas where significant buying or selling occurred.
+        "title": "Lesson 9 Title",
+        "description": "Lesson 9 description here",
+        "content": """Lesson 9 content placed here.
 
-Supply Zone:
-• Area where selling pressure exceeded buying
-• Price dropped sharply from this zone
-• Acts as resistance when price returns
-
-Demand Zone:
-• Area where buying pressure exceeded selling
-• Price rallied sharply from this zone
-• Acts as support when price returns
-
-Identifying Quality Zones:
-1. Strong departure: Big move away from the zone
-2. Fresh: Zone hasn't been tested yet
-3. Structure: Zone aligns with market structure
-4. Time: Less time at the zone = more orders left
-
-Trading Supply/Demand:
-• Buy at demand zones in uptrends
-• Sell at supply zones in downtrends
-• Set stops beyond the zone""",
+Add your educational content here.""",
         "quiz": {
-            "question": "What makes a high-quality demand zone?",
-            "options": [
-                "A zone that's been tested multiple times",
-                "A fresh zone with strong departure and structural alignment",
-                "Any zone where price bounced",
-                "A zone near round numbers"
-            ],
-            "correct": 1,
-            "explanation": "High-quality demand zones are fresh (untested), have strong departure moves, and align with market structure."
+            "question": "Question 9 placed here?",
+            "options": ["Option A", "Option B", "Option C", "Option D"],
+            "correct": 0,
+            "explanation": "Explanation for question 9 here."
         },
         "xp_reward": 15
     },
@@ -490,86 +331,33 @@ Trading Supply/Demand:
         "id": "l2-5",
         "level": 2,
         "order": 5,
-        "title": "Combining OB and FVG",
-        "description": "Building confluence",
-        "content": """The most powerful setups combine Order Blocks with Fair Value Gaps.
+        "title": "Lesson 10 Title",
+        "description": "Lesson 10 description here",
+        "content": """Lesson 10 content placed here.
 
-Why combine them?
-1. Increases probability of success
-2. Confirms institutional interest
-3. Provides precise entry zones
-
-OB + FVG Confluence:
-When an Order Block and FVG overlap:
-• This creates a "high probability zone"
-• Institutions are likely to defend this area
-• Entry risk is reduced
-
-How to identify:
-1. Find an Order Block
-2. Check if an FVG exists within or near it
-3. The overlapping area is your key zone
-
-Trading the confluence:
-• Enter at the OB/FVG overlap
-• Stop below/above the OB
-• Target the next key level
-• Risk no more than 1-2% per trade
-
-This confluence strategy significantly improves win rates.""",
+Add your educational content here.""",
         "quiz": {
-            "question": "What happens when an Order Block and FVG overlap?",
-            "options": [
-                "The setup is invalid",
-                "It creates a high probability trading zone",
-                "You should avoid trading",
-                "The trade will always win"
-            ],
-            "correct": 1,
-            "explanation": "When an Order Block and FVG overlap, it creates a high probability zone where institutions are likely to defend price."
+            "question": "Question 10 placed here?",
+            "options": ["Option A", "Option B", "Option C", "Option D"],
+            "correct": 0,
+            "explanation": "Explanation for question 10 here."
         },
         "xp_reward": 20
     },
-    # Level 3 - Liquidity
     {
         "id": "l3-1",
         "level": 3,
         "order": 1,
-        "title": "What is Liquidity?",
-        "description": "Understanding where money rests",
-        "content": """Liquidity is one of the most important concepts in SMC trading.
+        "title": "Lesson 11 Title",
+        "description": "Lesson 11 description here",
+        "content": """Lesson 11 content placed here.
 
-What is Liquidity?
-Liquidity = Resting orders in the market
-• Stop losses
-• Pending orders
-• Limit orders
-
-Where does liquidity rest?
-1. Above swing highs (buy stops)
-2. Below swing lows (sell stops)
-3. At obvious levels (round numbers, trend lines)
-4. At equal highs/lows
-
-Why do institutions hunt liquidity?
-1. They need liquidity to fill large orders
-2. Retail traders place stops at obvious levels
-3. Taking liquidity provides fuel for moves
-
-Understanding liquidity changes everything:
-• You'll stop getting stopped out at the worst times
-• You'll understand why price "spikes" before reversing
-• You'll trade with institutions, not against them""",
+Add your educational content here.""",
         "quiz": {
-            "question": "Where does liquidity typically rest in the market?",
-            "options": [
-                "Only at random price levels",
-                "Above swing highs and below swing lows",
-                "Only at round numbers",
-                "In the middle of ranges"
-            ],
-            "correct": 1,
-            "explanation": "Liquidity typically rests above swing highs (buy stops) and below swing lows (sell stops), where retail traders place their stop losses."
+            "question": "Question 11 placed here?",
+            "options": ["Option A", "Option B", "Option C", "Option D"],
+            "correct": 0,
+            "explanation": "Explanation for question 11 here."
         },
         "xp_reward": 20
     },
@@ -577,42 +365,16 @@ Understanding liquidity changes everything:
         "id": "l3-2",
         "level": 3,
         "order": 2,
-        "title": "Liquidity Sweeps",
-        "description": "Hunting stop losses",
-        "content": """A liquidity sweep is when price quickly takes out a level of liquidity before reversing.
+        "title": "Lesson 12 Title",
+        "description": "Lesson 12 description here",
+        "content": """Lesson 12 content placed here.
 
-Types of Sweeps:
-• Sweep of highs: Price spikes above a high, then reverses
-• Sweep of lows: Price dips below a low, then reverses
-
-Why sweeps happen:
-1. Institutions need to fill orders
-2. Stop losses above highs = buy orders (liquidity for sells)
-3. Stop losses below lows = sell orders (liquidity for buys)
-
-Identifying sweeps:
-1. Price approaches a swing point
-2. Price breaks the level briefly
-3. Strong rejection candle forms
-4. Price reverses in the opposite direction
-
-Trading sweeps:
-• Wait for the sweep to complete
-• Enter on the rejection/reversal
-• Stop loss beyond the sweep
-• Target the next liquidity level
-
-Sweeps are prime entry opportunities!""",
+Add your educational content here.""",
         "quiz": {
-            "question": "What typically happens after a liquidity sweep?",
-            "options": [
-                "Price continues in the same direction",
-                "Price reverses in the opposite direction",
-                "Market closes",
-                "Nothing significant"
-            ],
-            "correct": 1,
-            "explanation": "After a liquidity sweep, price typically reverses as institutions have grabbed the liquidity they needed to fill their orders."
+            "question": "Question 12 placed here?",
+            "options": ["Option A", "Option B", "Option C", "Option D"],
+            "correct": 0,
+            "explanation": "Explanation for question 12 here."
         },
         "xp_reward": 20
     },
@@ -620,42 +382,16 @@ Sweeps are prime entry opportunities!""",
         "id": "l3-3",
         "level": 3,
         "order": 3,
-        "title": "Equal Highs and Lows",
-        "description": "Liquidity pools",
-        "content": """Equal highs and lows are powerful liquidity pools that institutions love to target.
+        "title": "Lesson 13 Title",
+        "description": "Lesson 13 description here",
+        "content": """Lesson 13 content placed here.
 
-What are Equal Highs/Lows?
-• Equal Highs (EQH): Two or more highs at the same level
-• Equal Lows (EQL): Two or more lows at the same level
-
-Why are they significant?
-1. Retail traders see them as "strong" support/resistance
-2. More traders place stops beyond them
-3. More liquidity = bigger target for institutions
-
-The Truth about "Double Tops/Bottoms":
-• Retail sees double top = "sell signal"
-• Smart money sees double top = "liquidity to grab"
-• Most double tops get swept before any reversal
-
-Trading Equal Highs/Lows:
-1. Mark them on your chart
-2. Expect them to be swept
-3. Wait for the sweep
-4. Enter on the reversal
-5. Target the next liquidity pool
-
-This mindset shift is crucial for SMC trading.""",
+Add your educational content here.""",
         "quiz": {
-            "question": "What do Smart Money traders see when they identify equal highs?",
-            "options": [
-                "A strong resistance level to sell at",
-                "A liquidity pool to be swept",
-                "A buy signal",
-                "A market top"
-            ],
-            "correct": 1,
-            "explanation": "Smart Money sees equal highs as liquidity pools that will likely be swept, not as strong resistance levels."
+            "question": "Question 13 placed here?",
+            "options": ["Option A", "Option B", "Option C", "Option D"],
+            "correct": 0,
+            "explanation": "Explanation for question 13 here."
         },
         "xp_reward": 20
     },
@@ -663,44 +399,16 @@ This mindset shift is crucial for SMC trading.""",
         "id": "l3-4",
         "level": 3,
         "order": 4,
-        "title": "Buy Side & Sell Side Liquidity",
-        "description": "Complete liquidity mapping",
-        "content": """Understanding buy side and sell side liquidity gives you a complete market picture.
+        "title": "Lesson 14 Title",
+        "description": "Lesson 14 description here",
+        "content": """Lesson 14 content placed here.
 
-Buy Side Liquidity (BSL):
-• Located ABOVE price
-• Includes: Buy stops, stop losses from shorts
-• When taken: Fuels selling (institutions sell into buy orders)
-
-Sell Side Liquidity (SSL):
-• Located BELOW price
-• Includes: Sell stops, stop losses from longs
-• When taken: Fuels buying (institutions buy into sell orders)
-
-The Liquidity Cycle:
-1. Market sweeps SSL (takes out longs)
-2. Reverses and rallies up
-3. Market sweeps BSL (takes out shorts)
-4. Reverses and drops
-5. Cycle repeats
-
-Mapping liquidity:
-• Draw horizontal lines at swing highs (BSL)
-• Draw horizontal lines at swing lows (SSL)
-• Note which levels have been swept
-• Trade towards untaken liquidity
-
-This is how smart money moves the market!""",
+Add your educational content here.""",
         "quiz": {
-            "question": "What happens when Buy Side Liquidity is taken?",
-            "options": [
-                "Price typically continues higher",
-                "Institutions use those buy orders to sell, often causing price to drop",
-                "Nothing happens",
-                "Volume decreases"
-            ],
-            "correct": 1,
-            "explanation": "When BSL is taken, institutions sell into those buy orders (stop losses from shorts), which often causes price to reverse and drop."
+            "question": "Question 14 placed here?",
+            "options": ["Option A", "Option B", "Option C", "Option D"],
+            "correct": 0,
+            "explanation": "Explanation for question 14 here."
         },
         "xp_reward": 20
     },
@@ -708,93 +416,33 @@ This is how smart money moves the market!""",
         "id": "l3-5",
         "level": 3,
         "order": 5,
-        "title": "Inducement",
-        "description": "Traps for retail traders",
-        "content": """Inducement is how smart money traps retail traders before the real move.
+        "title": "Lesson 15 Title",
+        "description": "Lesson 15 description here",
+        "content": """Lesson 15 content placed here.
 
-What is Inducement?
-Inducement is a small liquidity level created to:
-1. Attract retail traders to enter
-2. Place their stops in predictable locations
-3. Get swept before the main move
-
-Types of Inducement:
-• Highs that look like breakouts
-• Lows that look like support
-• Minor swing points
-
-How Inducement Works:
-1. Small level forms (minor high/low)
-2. Retail traders enter based on this level
-3. Price sweeps the level (takes stops)
-4. Real move happens in opposite direction
-
-Identifying Inducement:
-• Usually forms before Order Blocks
-• Small, tempting levels
-• Within larger structure moves
-
-Trading Strategy:
-• Don't trade inducement levels
-• Wait for them to get swept
-• Enter after the sweep towards the real target
-
-This keeps you on the right side of trades!""",
+Add your educational content here.""",
         "quiz": {
-            "question": "What is the purpose of inducement in SMC?",
-            "options": [
-                "To show trend direction",
-                "To trap retail traders and collect their stop losses before the real move",
-                "To confirm Order Blocks",
-                "To indicate market strength"
-            ],
-            "correct": 1,
-            "explanation": "Inducement traps retail traders by creating tempting levels that get swept, collecting stop losses before the actual move."
+            "question": "Question 15 placed here?",
+            "options": ["Option A", "Option B", "Option C", "Option D"],
+            "correct": 0,
+            "explanation": "Explanation for question 15 here."
         },
         "xp_reward": 25
     },
-    # Level 4 - Advanced Concepts
     {
         "id": "l4-1",
         "level": 4,
         "order": 1,
-        "title": "Premium & Discount Arrays",
-        "description": "Optimal trade zones",
-        "content": """Premium and Discount zones help you find optimal entries and avoid bad trades.
+        "title": "Lesson 16 Title",
+        "description": "Lesson 16 description here",
+        "content": """Lesson 16 content placed here.
 
-The Concept:
-Using the Fibonacci tool on a range:
-• Premium Zone: Above 50% (0.5 to 1.0) - Expensive price
-• Discount Zone: Below 50% (0 to 0.5) - Cheap price
-• Equilibrium: The 50% level
-
-Trading Rules:
-• BUY in discount zones (below 50%)
-• SELL in premium zones (above 50%)
-• Avoid entries at equilibrium
-
-Why This Works:
-1. Smart money sells at premium
-2. Smart money buys at discount
-3. You align with institutional flow
-
-Application:
-1. Identify a range (swing high to swing low)
-2. Use Fibonacci or visually find 50%
-3. Only take longs in discount
-4. Only take shorts in premium
-
-This simple rule dramatically improves your risk-reward.""",
+Add your educational content here.""",
         "quiz": {
-            "question": "In which zone should you look for buy entries?",
-            "options": [
-                "Premium zone (above 50%)",
-                "Discount zone (below 50%)",
-                "Equilibrium (50%)",
-                "Anywhere in the range"
-            ],
-            "correct": 1,
-            "explanation": "You should buy in the Discount zone (below 50%) where price is 'cheap' and smart money is buying."
+            "question": "Question 16 placed here?",
+            "options": ["Option A", "Option B", "Option C", "Option D"],
+            "correct": 0,
+            "explanation": "Explanation for question 16 here."
         },
         "xp_reward": 25
     },
@@ -802,46 +450,16 @@ This simple rule dramatically improves your risk-reward.""",
         "id": "l4-2",
         "level": 4,
         "order": 2,
-        "title": "Optimal Trade Entry (OTE)",
-        "description": "Perfect entry technique",
-        "content": """The Optimal Trade Entry (OTE) gives you the best risk-reward entries.
+        "title": "Lesson 17 Title",
+        "description": "Lesson 17 description here",
+        "content": """Lesson 17 content placed here.
 
-What is OTE?
-OTE is an entry technique using specific Fibonacci levels:
-• 0.62 - Primary OTE zone
-• 0.705 - Sweet spot
-• 0.79 - Deep OTE zone
-
-How to find OTE:
-1. Identify an impulse move
-2. Wait for retracement to begin
-3. Draw Fibonacci from start to end of impulse
-4. OTE zone is between 0.62 and 0.79
-
-Why OTE Works:
-1. Deep enough for good risk-reward
-2. Not so deep it invalidates the setup
-3. Aligns with institutional entry zones
-4. Often coincides with OBs and FVGs
-
-OTE + Confluence:
-Best setups have:
-• OTE level
-• Order Block
-• Fair Value Gap
-• Proper market structure
-
-This combination is the holy grail of SMC entries!""",
+Add your educational content here.""",
         "quiz": {
-            "question": "What Fibonacci levels define the OTE zone?",
-            "options": [
-                "0.236 to 0.382",
-                "0.62 to 0.79",
-                "0.886 to 1.0",
-                "0 to 0.5"
-            ],
-            "correct": 1,
-            "explanation": "The OTE zone is between the 0.62 and 0.79 Fibonacci levels, with 0.705 being the sweet spot."
+            "question": "Question 17 placed here?",
+            "options": ["Option A", "Option B", "Option C", "Option D"],
+            "correct": 0,
+            "explanation": "Explanation for question 17 here."
         },
         "xp_reward": 25
     },
@@ -849,49 +467,16 @@ This combination is the holy grail of SMC entries!""",
         "id": "l4-3",
         "level": 4,
         "order": 3,
-        "title": "Kill Zones",
-        "description": "Best trading times",
-        "content": """Kill Zones are specific time periods when institutional activity is highest.
+        "title": "Lesson 18 Title",
+        "description": "Lesson 18 description here",
+        "content": """Lesson 18 content placed here.
 
-The Main Kill Zones (EST):
-1. Asian Session: 8PM - 12AM
-   • Usually ranging/consolidation
-   • Sets up liquidity for London
-
-2. London Kill Zone: 2AM - 5AM
-   • High volatility
-   • Often sweeps Asian range
-   • Major moves start here
-
-3. New York Kill Zone: 7AM - 10AM
-   • Highest volatility
-   • NY + London overlap (8AM-12PM)
-   • Best trading opportunities
-
-4. London Close: 10AM - 12PM
-   • Reversals common
-   • Profit-taking occurs
-
-Why Trade Kill Zones:
-1. Institutions are active
-2. Highest volume/liquidity
-3. Cleanest price action
-4. Better order execution
-
-Pro Tip:
-• Mark kill zones on your chart
-• Only trade during these times
-• Avoid slow periods (reduces overtrading)""",
+Add your educational content here.""",
         "quiz": {
-            "question": "Which Kill Zone typically has the highest volatility?",
-            "options": [
-                "Asian Session",
-                "London Kill Zone",
-                "New York Kill Zone",
-                "Weekend"
-            ],
-            "correct": 2,
-            "explanation": "The New York Kill Zone (7AM-10AM EST) typically has the highest volatility, especially during London overlap."
+            "question": "Question 18 placed here?",
+            "options": ["Option A", "Option B", "Option C", "Option D"],
+            "correct": 0,
+            "explanation": "Explanation for question 18 here."
         },
         "xp_reward": 25
     },
@@ -899,49 +484,16 @@ Pro Tip:
         "id": "l4-4",
         "level": 4,
         "order": 4,
-        "title": "Multi-Timeframe Analysis",
-        "description": "Top-down approach",
-        "content": """Multi-timeframe analysis is essential for consistent SMC trading.
+        "title": "Lesson 19 Title",
+        "description": "Lesson 19 description here",
+        "content": """Lesson 19 content placed here.
 
-The Top-Down Approach:
-1. Higher Timeframe (HTF): Direction & bias
-   • Daily/4H for swing trading
-   • 1H/4H for day trading
-
-2. Medium Timeframe (MTF): Structure & zones
-   • Identify OBs, FVGs, liquidity
-   • Confirm HTF bias
-
-3. Lower Timeframe (LTF): Entry & timing
-   • 15M/5M/1M for entries
-   • Precise execution
-
-Process:
-1. Check HTF for overall bias (bullish/bearish)
-2. Mark key levels on MTF
-3. Drop to LTF for entry when price reaches your zone
-
-Example:
-• Daily: Bullish trend, price in discount
-• 4H: Price approaching demand zone
-• 15M: Wait for ChoCH + OB entry
-
-Why This Works:
-• HTF keeps you on right side
-• MTF identifies opportunities
-• LTF optimizes entries
-
-Master this and you'll trade like a pro!""",
+Add your educational content here.""",
         "quiz": {
-            "question": "In multi-timeframe analysis, what is the purpose of the Higher Timeframe?",
-            "options": [
-                "To find exact entries",
-                "To determine overall direction and bias",
-                "To place stop losses",
-                "To exit trades"
-            ],
-            "correct": 1,
-            "explanation": "The Higher Timeframe is used to determine the overall market direction and bias, keeping you on the right side of the trend."
+            "question": "Question 19 placed here?",
+            "options": ["Option A", "Option B", "Option C", "Option D"],
+            "correct": 0,
+            "explanation": "Explanation for question 19 here."
         },
         "xp_reward": 25
     },
@@ -949,46 +501,16 @@ Master this and you'll trade like a pro!""",
         "id": "l4-5",
         "level": 4,
         "order": 5,
-        "title": "Building Your Trading Plan",
-        "description": "Putting it all together",
-        "content": """Congratulations! You've learned the core SMC concepts. Now let's build your trading plan.
+        "title": "Lesson 20 Title",
+        "description": "Lesson 20 description here",
+        "content": """Lesson 20 content placed here.
 
-Your SMC Trading Checklist:
-1. ☐ Determine HTF bias (bullish/bearish)
-2. ☐ Identify key liquidity levels
-3. ☐ Mark Order Blocks and FVGs
-4. ☐ Wait for price in premium/discount
-5. ☐ Look for liquidity sweep
-6. ☐ Find LTF entry trigger (ChoCH + OB)
-7. ☐ Enter at OTE with confluence
-8. ☐ Set stop beyond structure
-9. ☐ Target next liquidity level
-
-Risk Management:
-• Risk 1-2% per trade maximum
-• Aim for 1:3 risk-reward minimum
-• Take partials at 1:2
-• Never move stop to break even too early
-
-Trading Psychology:
-• Only trade during Kill Zones
-• Journal every trade
-• Review weekly
-• Stay patient for A+ setups
-
-You're now equipped with SMC knowledge. Practice, journal, and become profitable!
-
-Remember: Consistency > Perfection""",
+Add your educational content here.""",
         "quiz": {
-            "question": "What is the recommended minimum risk-reward ratio for SMC trades?",
-            "options": [
-                "1:1",
-                "1:2",
-                "1:3",
-                "1:5"
-            ],
-            "correct": 2,
-            "explanation": "A minimum 1:3 risk-reward ratio is recommended to ensure your winners outpace your losers over time."
+            "question": "Question 20 placed here?",
+            "options": ["Option A", "Option B", "Option C", "Option D"],
+            "correct": 0,
+            "explanation": "Explanation for question 20 here."
         },
         "xp_reward": 30
     }

@@ -600,13 +600,13 @@ const ExerciseScreen = ({ category, level, user, onBack, onComplete }) => {
         </div>
         
         {/* Options - 2x2 Grid with smaller letters */}
-        <div className="grid grid-cols-2 gap-2 flex-1 min-h-0">
+        <div className="grid grid-cols-2 gap-2">
           {currentExercise.options?.map((option, index) => (
             <button
               key={index}
               onClick={() => handleAnswerSelect(index)}
               disabled={showResult}
-              className={`p-2 rounded-lg text-left transition-all text-xs flex items-start gap-1.5 ${
+              className={`p-2 rounded-lg text-left transition-all text-xs flex items-start gap-1.5 min-h-[50px] ${
                 showResult
                   ? index === currentExercise.correct_answer
                     ? 'bg-[#58CC02] text-white'

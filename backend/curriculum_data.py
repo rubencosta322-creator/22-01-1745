@@ -721,3 +721,176 @@ def get_exercises_for_level(category_id: str, level: int):
         if level in CURRICULUM_DATA[category_id]:
             return CURRICULUM_DATA[category_id][level]
     return None
+
+
+# ==================== IMAGE-BASED QUESTIONS ====================
+# Each level has 5 image questions (for exercises 2, 4, 6, 8, 10)
+# These alternate with text questions (exercises 1, 3, 5, 7, 9)
+#
+# HOW TO EDIT:
+# 1. Replace "question_image" URL with your question chart image
+# 2. Replace "options" URLs with 4 different chart images (one correct)
+# 3. Set "correct_answer" to the index of correct image (0=first, 1=second, etc)
+# ==================================================================
+
+# Placeholder image URLs - REPLACE THESE WITH YOUR OWN IMAGES!
+PLACEHOLDER_IMAGES = {
+    "bullish_candle": "https://cdn.pixabay.com/photo/2021/02/14/18/28/stock-6014940_1280.png",
+    "bearish_candle": "https://cdn.pixabay.com/photo/2018/08/08/10/19/chart-3592236_1280.jpg",
+    "doji": "https://cdn.pixabay.com/photo/2021/01/25/12/43/bitcoin-5948838_1280.jpg",
+    "hammer": "https://cdn.pixabay.com/photo/2018/02/04/09/09/bitcoin-3129440_1280.jpg",
+    "engulfing": "https://cdn.pixabay.com/photo/2017/03/17/10/29/chart-2151021_1280.png",
+    "chart_1": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400",
+    "chart_2": "https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=400",
+    "chart_3": "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=400",
+    "chart_4": "https://images.unsplash.com/photo-1634542984003-e0fb8e200e91?w=400",
+    "chart_5": "https://images.unsplash.com/photo-1535320903710-d993d3d77d29?w=400",
+    "chart_6": "https://images.unsplash.com/photo-1560221328-12fe60f83ab8?w=400",
+    "chart_7": "https://images.unsplash.com/photo-1518186285589-2f7649de83e0?w=400",
+    "chart_8": "https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=400",
+}
+
+def generate_image_questions_for_level(category_id: str, level: int):
+    """Generate 5 image questions for a level"""
+    questions = []
+    for i in range(5):
+        questions.append({
+            "title": f"Image Question {i+1}",
+            "explanation": f"Identify the correct {category_id} pattern for level {level}",
+            "question": f"Which image shows the correct {category_id.replace('-', ' ')} pattern?",
+            "question_image": PLACEHOLDER_IMAGES["chart_1"],
+            "options": [
+                PLACEHOLDER_IMAGES["chart_1"],
+                PLACEHOLDER_IMAGES["chart_2"],
+                PLACEHOLDER_IMAGES["chart_3"],
+                PLACEHOLDER_IMAGES["chart_4"],
+            ],
+            "correct_answer": 0,  # First image is correct - CHANGE THIS!
+            "feedback_correct": "Excellent! You identified the pattern correctly! 🎯",
+            "feedback_wrong": "Not quite. Look more carefully at the pattern characteristics."
+        })
+    return questions
+
+# ==================== CANDLESTICKS IMAGE QUESTIONS ====================
+CANDLESTICKS_IMAGES = {
+    1: [  # Level 1 - 5 image questions
+        {
+            "title": "Identify Bullish Candle",
+            "explanation": "A bullish candle closes higher than it opens",
+            "question": "Which image shows a BULLISH candle?",
+            "question_image": None,  # No question image needed
+            "options": [
+                "https://cdn.pixabay.com/photo/2021/02/14/18/28/stock-6014940_1280.png",  # A - Correct
+                "https://cdn.pixabay.com/photo/2018/08/08/10/19/chart-3592236_1280.jpg",  # B
+                "https://cdn.pixabay.com/photo/2021/01/25/12/43/bitcoin-5948838_1280.jpg",  # C
+                "https://cdn.pixabay.com/photo/2018/02/04/09/09/bitcoin-3129440_1280.jpg",  # D
+            ],
+            "correct_answer": 0,
+            "feedback_correct": "Correct! The green/white candle closing higher is bullish! 🎯",
+            "feedback_wrong": "Not quite. Bullish candles are green/white and close above the open."
+        },
+        {
+            "title": "Identify Bearish Candle",
+            "explanation": "A bearish candle closes lower than it opens",
+            "question": "Which image shows a BEARISH candle?",
+            "question_image": None,
+            "options": [
+                "https://cdn.pixabay.com/photo/2021/02/14/18/28/stock-6014940_1280.png",  # A
+                "https://cdn.pixabay.com/photo/2018/08/08/10/19/chart-3592236_1280.jpg",  # B - Correct
+                "https://cdn.pixabay.com/photo/2021/01/25/12/43/bitcoin-5948838_1280.jpg",  # C
+                "https://cdn.pixabay.com/photo/2018/02/04/09/09/bitcoin-3129440_1280.jpg",  # D
+            ],
+            "correct_answer": 1,
+            "feedback_correct": "Correct! The red/black candle closing lower is bearish! 🎯",
+            "feedback_wrong": "Not quite. Bearish candles are red/black and close below the open."
+        },
+        {
+            "title": "Identify Doji",
+            "explanation": "A doji has nearly equal open and close",
+            "question": "Which image shows a DOJI candle?",
+            "question_image": None,
+            "options": [
+                "https://cdn.pixabay.com/photo/2021/02/14/18/28/stock-6014940_1280.png",  # A
+                "https://cdn.pixabay.com/photo/2018/08/08/10/19/chart-3592236_1280.jpg",  # B
+                "https://cdn.pixabay.com/photo/2021/01/25/12/43/bitcoin-5948838_1280.jpg",  # C - Correct
+                "https://cdn.pixabay.com/photo/2018/02/04/09/09/bitcoin-3129440_1280.jpg",  # D
+            ],
+            "correct_answer": 2,
+            "feedback_correct": "Correct! The doji shows indecision with open ≈ close! 🎯",
+            "feedback_wrong": "A doji has a very small or no body (open equals close)."
+        },
+        {
+            "title": "Identify Long Wick",
+            "explanation": "Long wicks show price rejection",
+            "question": "Which image shows a candle with LONG UPPER WICK?",
+            "question_image": None,
+            "options": [
+                "https://cdn.pixabay.com/photo/2021/02/14/18/28/stock-6014940_1280.png",  # A
+                "https://cdn.pixabay.com/photo/2018/08/08/10/19/chart-3592236_1280.jpg",  # B
+                "https://cdn.pixabay.com/photo/2021/01/25/12/43/bitcoin-5948838_1280.jpg",  # C
+                "https://cdn.pixabay.com/photo/2018/02/04/09/09/bitcoin-3129440_1280.jpg",  # D - Correct
+            ],
+            "correct_answer": 3,
+            "feedback_correct": "Correct! Long upper wick shows rejection from highs! 🎯",
+            "feedback_wrong": "Long upper wick extends far above the candle body."
+        },
+        {
+            "title": "Identify Marubozu",
+            "explanation": "Marubozu has no wicks - pure momentum",
+            "question": "Which image shows a MARUBOZU candle?",
+            "question_image": None,
+            "options": [
+                "https://cdn.pixabay.com/photo/2017/03/17/10/29/chart-2151021_1280.png",  # A - Correct
+                "https://cdn.pixabay.com/photo/2018/08/08/10/19/chart-3592236_1280.jpg",  # B
+                "https://cdn.pixabay.com/photo/2021/01/25/12/43/bitcoin-5948838_1280.jpg",  # C
+                "https://cdn.pixabay.com/photo/2018/02/04/09/09/bitcoin-3129440_1280.jpg",  # D
+            ],
+            "correct_answer": 0,
+            "feedback_correct": "Correct! Marubozu has no wicks - open=low, close=high (or vice versa)! 🎯",
+            "feedback_wrong": "Marubozu is a long candle with NO wicks (shadows)."
+        },
+    ],
+    # Levels 2-10 use generated questions - EDIT THESE!
+    **{level: generate_image_questions_for_level("candlesticks", level) for level in range(2, 11)}
+}
+
+# ==================== MARKET STRUCTURE IMAGE QUESTIONS ====================
+MARKET_STRUCTURE_IMAGES = {level: generate_image_questions_for_level("market-structure", level) for level in range(1, 11)}
+
+# ==================== LIQUIDITY IMAGE QUESTIONS ====================
+LIQUIDITY_IMAGES = {level: generate_image_questions_for_level("liquidity", level) for level in range(1, 11)}
+
+# ==================== BOS IMAGE QUESTIONS ====================
+BOS_IMAGES = {level: generate_image_questions_for_level("bos", level) for level in range(1, 11)}
+
+# ==================== CHOCH IMAGE QUESTIONS ====================
+CHOCH_IMAGES = {level: generate_image_questions_for_level("choch", level) for level in range(1, 11)}
+
+# ==================== OTHER CATEGORIES ====================
+ORDER_BLOCKS_IMAGES = {level: generate_image_questions_for_level("order-blocks", level) for level in range(1, 11)}
+FVG_IMAGES = {level: generate_image_questions_for_level("fvg", level) for level in range(1, 11)}
+LIQUIDITY_SWEEPS_IMAGES = {level: generate_image_questions_for_level("liquidity-sweeps", level) for level in range(1, 11)}
+PREMIUM_DISCOUNT_IMAGES = {level: generate_image_questions_for_level("premium-discount", level) for level in range(1, 11)}
+INDUCEMENT_IMAGES = {level: generate_image_questions_for_level("inducement", level) for level in range(1, 11)}
+MULTI_TIMEFRAME_IMAGES = {level: generate_image_questions_for_level("multi-timeframe", level) for level in range(1, 11)}
+ENTRY_MODELS_IMAGES = {level: generate_image_questions_for_level("entry-models", level) for level in range(1, 11)}
+RISK_MANAGEMENT_IMAGES = {level: generate_image_questions_for_level("risk-management", level) for level in range(1, 11)}
+PSYCHOLOGY_IMAGES = {level: generate_image_questions_for_level("psychology", level) for level in range(1, 11)}
+
+# Master mapping of all IMAGE questions
+IMAGE_QUESTIONS = {
+    "candlesticks": CANDLESTICKS_IMAGES,
+    "market-structure": MARKET_STRUCTURE_IMAGES,
+    "liquidity": LIQUIDITY_IMAGES,
+    "bos": BOS_IMAGES,
+    "choch": CHOCH_IMAGES,
+    "order-blocks": ORDER_BLOCKS_IMAGES,
+    "fvg": FVG_IMAGES,
+    "liquidity-sweeps": LIQUIDITY_SWEEPS_IMAGES,
+    "premium-discount": PREMIUM_DISCOUNT_IMAGES,
+    "inducement": INDUCEMENT_IMAGES,
+    "multi-timeframe": MULTI_TIMEFRAME_IMAGES,
+    "entry-models": ENTRY_MODELS_IMAGES,
+    "risk-management": RISK_MANAGEMENT_IMAGES,
+    "psychology": PSYCHOLOGY_IMAGES,
+}

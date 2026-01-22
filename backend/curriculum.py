@@ -150,12 +150,68 @@ CURRICULUM_STRUCTURE = {
         "order": 4,
         "categories": [
             {
-                "id": "chart_practice",
-                "name": "Interactive Chart Training",
-                "description": "Practice identifying OHLC, swing points & patterns on real charts",
-                "icon": "📈",
+                "id": "chart_candlesticks",
+                "name": "Candle OHLC",
+                "description": "Practice identifying Open, High, Low, Close on real candles",
+                "icon": "🕯️",
                 "color": "#58CC02",
                 "order": 15
+            },
+            {
+                "id": "chart_market_structure",
+                "name": "Swing Points",
+                "description": "Find Swing Highs, Swing Lows, HH, HL, LH, LL",
+                "icon": "📊",
+                "color": "#FF6B6B",
+                "order": 16
+            },
+            {
+                "id": "chart_liquidity",
+                "name": "Liquidity Zones",
+                "description": "Identify Buy Side & Sell Side Liquidity",
+                "icon": "💧",
+                "color": "#45B7D1",
+                "order": 17
+            },
+            {
+                "id": "chart_bos",
+                "name": "Break of Structure",
+                "description": "Spot BOS continuation signals on charts",
+                "icon": "💥",
+                "color": "#96CEB4",
+                "order": 18
+            },
+            {
+                "id": "chart_choch",
+                "name": "Change of Character",
+                "description": "Identify CHoCH reversal points",
+                "icon": "🔄",
+                "color": "#FFEAA7",
+                "order": 19
+            },
+            {
+                "id": "chart_order_blocks",
+                "name": "Order Blocks",
+                "description": "Find institutional Order Block zones",
+                "icon": "📦",
+                "color": "#DDA0DD",
+                "order": 20
+            },
+            {
+                "id": "chart_fvg",
+                "name": "Fair Value Gaps",
+                "description": "Identify FVG imbalance zones",
+                "icon": "📈",
+                "color": "#98D8C8",
+                "order": 21
+            },
+            {
+                "id": "chart_premium_discount",
+                "name": "Premium & Discount",
+                "description": "Mark Premium and Discount zones",
+                "icon": "💰",
+                "color": "#82E0AA",
+                "order": 22
             }
         ]
     }

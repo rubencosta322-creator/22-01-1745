@@ -21,6 +21,7 @@ const InteractiveChart = ({
   const seriesRef = useRef(null);
   const priceLinesRef = useRef([]);
   const [clickedPrice, setClickedPrice] = useState(null);
+  const [containerHeight, setContainerHeight] = useState(400);
   
   // Drawing state
   const [isDrawing, setIsDrawing] = useState(false);
@@ -28,6 +29,20 @@ const InteractiveChart = ({
   const [drawEnd, setDrawEnd] = useState(null);
   const [drawnZone, setDrawnZone] = useState(null);
   const [drawnLine, setDrawnLine] = useState(null);
+
+  // Update container height on resize
+  useEffect(() => {
+    const updateHeight = () => {
+      if (chartContainerRef.current) {
+        const newHeight = chartContainerRef.current.clientHeight || 400;
+        setContainerHeight(newHeight);
+      }
+    };
+    
+    updateHeight();
+    window.addEventListener('resize', updateHeight);
+    return () => window.removeEventListener('resize', updateHeight);
+  }, []);
 
   // Initialize chart
   useEffect(() => {
@@ -37,9 +52,11 @@ const InteractiveChart = ({
       chartRef.current.remove();
     }
 
+    const chartHeight = height === '100%' ? containerHeight : height;
+
     const chart = createChart(chartContainerRef.current, {
       width: chartContainerRef.current.clientWidth,
-      height: height,
+      height: chartHeight,
       layout: {
         background: { type: 'solid', color: '#1A1A1A' },
         textColor: '#d1d5db',

@@ -92,95 +92,95 @@ def generate_realistic_candles(base_price: float = 100, num_candles: int = 20, v
     
     return candles
 
-# Pre-defined exercise scenarios with clear patterns
+# Pre-defined exercise scenarios with clear patterns - using business day format
 EXERCISE_SCENARIOS = {
     "single_bullish": {
         "candles": [
-            {"time": 1704067200, "open": 100.00, "high": 105.50, "low": 99.20, "close": 104.80}
+            {"time": "2024-01-01", "open": 100.00, "high": 105.50, "low": 99.20, "close": 104.80}
         ],
         "description": "A strong bullish candle with clear open, high, low, close"
     },
     "single_bearish": {
         "candles": [
-            {"time": 1704067200, "open": 105.00, "high": 106.30, "low": 99.50, "close": 100.20}
+            {"time": "2024-01-01", "open": 105.00, "high": 106.30, "low": 99.50, "close": 100.20}
         ],
         "description": "A strong bearish candle"
     },
     "doji": {
         "candles": [
-            {"time": 1704067200, "open": 100.00, "high": 103.00, "low": 97.00, "close": 100.10}
+            {"time": "2024-01-01", "open": 100.00, "high": 103.00, "low": 97.00, "close": 100.10}
         ],
         "description": "A doji candle showing indecision"
     },
     "pin_bar_bullish": {
         "candles": [
-            {"time": 1704067200, "open": 100.00, "high": 100.80, "low": 95.00, "close": 100.50}
+            {"time": "2024-01-01", "open": 100.00, "high": 100.80, "low": 95.00, "close": 100.50}
         ],
         "description": "A bullish pin bar with long lower wick"
     },
     "uptrend_3candles": {
         "candles": [
-            {"time": 1704067200, "open": 100.00, "high": 102.00, "low": 99.50, "close": 101.50},
-            {"time": 1704070800, "open": 101.50, "high": 104.00, "low": 101.00, "close": 103.50},
-            {"time": 1704074400, "open": 103.50, "high": 106.50, "low": 103.00, "close": 106.00}
+            {"time": "2024-01-01", "open": 100.00, "high": 102.00, "low": 99.50, "close": 101.50},
+            {"time": "2024-01-02", "open": 101.50, "high": 104.00, "low": 101.00, "close": 103.50},
+            {"time": "2024-01-03", "open": 103.50, "high": 106.50, "low": 103.00, "close": 106.00}
         ],
         "description": "Three bullish candles forming an uptrend"
     },
     "downtrend_3candles": {
         "candles": [
-            {"time": 1704067200, "open": 106.00, "high": 107.00, "low": 104.00, "close": 104.50},
-            {"time": 1704070800, "open": 104.50, "high": 105.00, "low": 102.00, "close": 102.50},
-            {"time": 1704074400, "open": 102.50, "high": 103.00, "low": 100.00, "close": 100.50}
+            {"time": "2024-01-01", "open": 106.00, "high": 107.00, "low": 104.00, "close": 104.50},
+            {"time": "2024-01-02", "open": 104.50, "high": 105.00, "low": 102.00, "close": 102.50},
+            {"time": "2024-01-03", "open": 102.50, "high": 103.00, "low": 100.00, "close": 100.50}
         ],
         "description": "Three bearish candles forming a downtrend"
     },
     "swing_high_low": {
         "candles": [
-            {"time": 1704067200, "open": 100.00, "high": 101.50, "low": 99.50, "close": 101.00},
-            {"time": 1704070800, "open": 101.00, "high": 103.00, "low": 100.50, "close": 102.50},
-            {"time": 1704074400, "open": 102.50, "high": 105.00, "low": 102.00, "close": 104.50},  # Swing High
-            {"time": 1704078000, "open": 104.50, "high": 105.00, "low": 102.00, "close": 102.50},
-            {"time": 1704081600, "open": 102.50, "high": 103.00, "low": 100.00, "close": 100.50},  # Swing Low
-            {"time": 1704085200, "open": 100.50, "high": 102.00, "low": 100.00, "close": 101.50},
-            {"time": 1704088800, "open": 101.50, "high": 104.00, "low": 101.00, "close": 103.50}
+            {"time": "2024-01-01", "open": 100.00, "high": 101.50, "low": 99.50, "close": 101.00},
+            {"time": "2024-01-02", "open": 101.00, "high": 103.00, "low": 100.50, "close": 102.50},
+            {"time": "2024-01-03", "open": 102.50, "high": 105.00, "low": 102.00, "close": 104.50},
+            {"time": "2024-01-04", "open": 104.50, "high": 105.00, "low": 102.00, "close": 102.50},
+            {"time": "2024-01-05", "open": 102.50, "high": 103.00, "low": 100.00, "close": 100.50},
+            {"time": "2024-01-08", "open": 100.50, "high": 102.00, "low": 100.00, "close": 101.50},
+            {"time": "2024-01-09", "open": 101.50, "high": 104.00, "low": 101.00, "close": 103.50}
         ],
         "description": "Price action with clear swing high and swing low"
     },
     "order_block_bullish": {
         "candles": [
-            {"time": 1704067200, "open": 100.00, "high": 101.00, "low": 99.00, "close": 100.50},
-            {"time": 1704070800, "open": 100.50, "high": 101.50, "low": 99.50, "close": 99.80},  # Last bearish before rally (OB)
-            {"time": 1704074400, "open": 99.80, "high": 104.00, "low": 99.50, "close": 103.50},  # Strong bullish
-            {"time": 1704078000, "open": 103.50, "high": 106.00, "low": 103.00, "close": 105.50},
-            {"time": 1704081600, "open": 105.50, "high": 108.00, "low": 105.00, "close": 107.50}
+            {"time": "2024-01-01", "open": 100.00, "high": 101.00, "low": 99.00, "close": 100.50},
+            {"time": "2024-01-02", "open": 100.50, "high": 101.50, "low": 99.50, "close": 99.80},
+            {"time": "2024-01-03", "open": 99.80, "high": 104.00, "low": 99.50, "close": 103.50},
+            {"time": "2024-01-04", "open": 103.50, "high": 106.00, "low": 103.00, "close": 105.50},
+            {"time": "2024-01-05", "open": 105.50, "high": 108.00, "low": 105.00, "close": 107.50}
         ],
         "description": "Bullish order block formation"
     },
     "fvg_bullish": {
         "candles": [
-            {"time": 1704067200, "open": 100.00, "high": 101.50, "low": 99.50, "close": 101.00},
-            {"time": 1704070800, "open": 101.00, "high": 105.00, "low": 100.80, "close": 104.80},  # Gap creator
-            {"time": 1704074400, "open": 104.80, "high": 107.00, "low": 103.50, "close": 106.50}   # Gap above candle 1 high
+            {"time": "2024-01-01", "open": 100.00, "high": 101.50, "low": 99.50, "close": 101.00},
+            {"time": "2024-01-02", "open": 101.00, "high": 105.00, "low": 100.80, "close": 104.80},
+            {"time": "2024-01-03", "open": 104.80, "high": 107.00, "low": 103.50, "close": 106.50}
         ],
         "description": "Fair Value Gap (imbalance) formation"
     },
     "bos_bullish": {
         "candles": [
-            {"time": 1704067200, "open": 100.00, "high": 102.00, "low": 99.50, "close": 101.50},
-            {"time": 1704070800, "open": 101.50, "high": 104.00, "low": 101.00, "close": 103.50},  # High point
-            {"time": 1704074400, "open": 103.50, "high": 104.00, "low": 101.00, "close": 101.50},  # Pullback
-            {"time": 1704078000, "open": 101.50, "high": 102.50, "low": 100.50, "close": 102.00},
-            {"time": 1704081600, "open": 102.00, "high": 105.50, "low": 101.80, "close": 105.00}   # BOS - breaks above previous high
+            {"time": "2024-01-01", "open": 100.00, "high": 102.00, "low": 99.50, "close": 101.50},
+            {"time": "2024-01-02", "open": 101.50, "high": 104.00, "low": 101.00, "close": 103.50},
+            {"time": "2024-01-03", "open": 103.50, "high": 104.00, "low": 101.00, "close": 101.50},
+            {"time": "2024-01-04", "open": 101.50, "high": 102.50, "low": 100.50, "close": 102.00},
+            {"time": "2024-01-05", "open": 102.00, "high": 105.50, "low": 101.80, "close": 105.00}
         ],
         "description": "Break of Structure (bullish continuation)"
     },
     "choch_bearish": {
         "candles": [
-            {"time": 1704067200, "open": 105.00, "high": 106.00, "low": 104.00, "close": 105.50},
-            {"time": 1704070800, "open": 105.50, "high": 107.00, "low": 105.00, "close": 106.50},
-            {"time": 1704074400, "open": 106.50, "high": 108.00, "low": 106.00, "close": 107.50},  # Higher high
-            {"time": 1704078000, "open": 107.50, "high": 108.00, "low": 105.00, "close": 105.50},  # Rejection
-            {"time": 1704081600, "open": 105.50, "high": 106.00, "low": 103.00, "close": 103.50}   # CHoCH - breaks below previous low
+            {"time": "2024-01-01", "open": 105.00, "high": 106.00, "low": 104.00, "close": 105.50},
+            {"time": "2024-01-02", "open": 105.50, "high": 107.00, "low": 105.00, "close": 106.50},
+            {"time": "2024-01-03", "open": 106.50, "high": 108.00, "low": 106.00, "close": 107.50},
+            {"time": "2024-01-04", "open": 107.50, "high": 108.00, "low": 105.00, "close": 105.50},
+            {"time": "2024-01-05", "open": 105.50, "high": 106.00, "low": 103.00, "close": 103.50}
         ],
         "description": "Change of Character (trend reversal signal)"
     }

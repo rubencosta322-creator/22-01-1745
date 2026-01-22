@@ -2167,6 +2167,9 @@ async def get_interactive_progress(user_id: str):
 # Include the router in the main app
 app.include_router(api_router)
 
+# Mount static files AFTER router so images are served at /api/static/images/
+app.mount("/api/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,

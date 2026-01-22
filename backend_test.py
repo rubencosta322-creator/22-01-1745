@@ -11,7 +11,7 @@ from datetime import datetime
 from typing import Dict, Any
 
 class TradeLingoBETest:
-    def __init__(self, base_url="https://repo-access-app.preview.emergentagent.com"):
+    def __init__(self, base_url="https://c41c4838-2178-4cbd-9457-d170128f0304.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.test_user = None

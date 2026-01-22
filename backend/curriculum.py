@@ -10,6 +10,7 @@ from typing import List, Dict, Optional
 from datetime import datetime, timezone
 from dotenv import load_dotenv
 from motor.motor_asyncio import AsyncIOMotorClient
+from curriculum_data import CURRICULUM_DATA
 
 load_dotenv()
 

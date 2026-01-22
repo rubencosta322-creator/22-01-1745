@@ -622,41 +622,73 @@ def generate_fallback_exercises(category_id: str, category_name: str, level: int
         # Use candlesticks level 1 as default fallback
         level_data = CURRICULUM_DATA.get("candlesticks", {}).get(1, [])
     
+    # Get image questions for this category and level
+    from curriculum_data import IMAGE_QUESTIONS
+    image_questions = IMAGE_QUESTIONS.get(category_id, {}).get(level, [])
+    
     for i in range(10):
-        if i < len(level_data):
-            # Data format: (Title, Explanation, Question, [Options], correct_answer_index)
-            data = level_data[i]
-            title = data[0]
-            explanation = data[1]
-            question = data[2]
-            options = data[3]
-            correct_answer = data[4] if len(data) > 4 else 1
-        else:
-            # Fallback if not enough questions
-            title = f"Exercise {i+1}"
-            explanation = f"Level {level} concept explanation"
-            question = f"Question {i+1} for level {level}?"
-            options = ["Option A", "Option B", "Option C", "Option D"]
-            correct_answer = 1
+        exercise_num = i + 1
         
-        exercises.append({
-            "id": f"{category_id}-L{level}-E{i+1}",
-            "exercise_number": i + 1,
-            "category_id": category_id,
-            "level": level,
-            "title": title,
-            "explanation": explanation,
-            "image_description": f"Trading chart showing {title.lower()} concept",
-            "question": question,
-            "answer_type": "multiple_choice",
-            "options": options,
-            "correct_answer": correct_answer,
-            "feedback_correct": "Excellent! You're getting it! 🎯",
-            "feedback_wrong": f"Not quite. {explanation}",
-            "xp_reward": 5 + (level * 2),
-            # Use level-based offset for image selection
-            "image_url": get_level_image(category_id, level, i)
-        })
+        # Alternating pattern: exercises 2, 4, 6, 8, 10 are image-based (5 image questions)
+        is_image_question = (exercise_num % 2 == 0)
+        
+        if is_image_question and len(image_questions) >= (exercise_num // 2):
+            # IMAGE-BASED QUESTION
+            img_q_index = (exercise_num // 2) - 1
+            img_data = image_questions[img_q_index]
+            
+            exercises.append({
+                "id": f"{category_id}-L{level}-E{exercise_num}",
+                "exercise_number": exercise_num,
+                "category_id": category_id,
+                "level": level,
+                "title": img_data.get("title", f"Image Question {exercise_num}"),
+                "explanation": img_data.get("explanation", "Identify the correct pattern"),
+                "image_description": img_data.get("image_description", "Trading chart pattern"),
+                "question": img_data.get("question", "Which image shows the correct pattern?"),
+                "question_image": img_data.get("question_image"),  # Image for the question
+                "answer_type": "image_choice",  # NEW TYPE
+                "options": img_data.get("options", []),  # Array of image URLs
+                "correct_answer": img_data.get("correct_answer", 0),
+                "feedback_correct": img_data.get("feedback_correct", "Excellent! You identified it correctly! 🎯"),
+                "feedback_wrong": img_data.get("feedback_wrong", "Not quite. Look at the pattern more carefully."),
+                "xp_reward": 5 + (level * 2) + 2,  # Bonus XP for image questions
+                "image_url": img_data.get("question_image", get_level_image(category_id, level, i))
+            })
+        else:
+            # TEXT-BASED QUESTION
+            text_q_index = i // 2 if is_image_question else i - (i // 2)
+            if text_q_index < len(level_data):
+                data = level_data[text_q_index]
+                title = data[0]
+                explanation = data[1]
+                question = data[2]
+                options = data[3]
+                correct_answer = data[4] if len(data) > 4 else 1
+            else:
+                title = f"Exercise {exercise_num}"
+                explanation = f"Level {level} concept explanation"
+                question = f"Question {exercise_num} for level {level}?"
+                options = ["Option A", "Option B", "Option C", "Option D"]
+                correct_answer = 1
+            
+            exercises.append({
+                "id": f"{category_id}-L{level}-E{exercise_num}",
+                "exercise_number": exercise_num,
+                "category_id": category_id,
+                "level": level,
+                "title": title,
+                "explanation": explanation,
+                "image_description": f"Trading chart showing {title.lower()} concept",
+                "question": question,
+                "answer_type": "multiple_choice",
+                "options": options,
+                "correct_answer": correct_answer,
+                "feedback_correct": "Excellent! You're getting it! 🎯",
+                "feedback_wrong": f"Not quite. {explanation}",
+                "xp_reward": 5 + (level * 2),
+                "image_url": get_level_image(category_id, level, i)
+            })
     
     return exercises
 

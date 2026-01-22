@@ -132,7 +132,7 @@ const InteractiveChart = ({
         chartRef.current = null;
       }
     };
-  }, [candles, height, drawMode]);
+  }, [candles, height, drawMode, containerHeight]);
 
   // Reset drawn items when exercise changes
   useEffect(() => {

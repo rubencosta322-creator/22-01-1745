@@ -654,10 +654,20 @@ def generate_fallback_exercises(category_id: str, category_name: str, level: int
             "feedback_correct": "Excellent! You're getting it! 🎯",
             "feedback_wrong": f"Not quite. {explanation}",
             "xp_reward": 5 + (level * 2),
-            "image_url": CHART_IMAGES.get(category_id, CHART_IMAGES['default'])[i % len(CHART_IMAGES.get(category_id, CHART_IMAGES['default']))]
+            # Use level-based offset for image selection
+            "image_url": get_level_image(category_id, level, i)
         })
     
     return exercises
+
+
+def get_level_image(category_id: str, level: int, exercise_index: int) -> str:
+    """Get image URL based on category, level, and exercise index"""
+    images = CHART_IMAGES.get(category_id, CHART_IMAGES['default'])
+    # Use level and exercise index to vary the image
+    # This creates different images for different levels
+    index = ((level - 1) * 3 + exercise_index) % len(images)
+    return images[index]
 
 
 def get_all_categories() -> List[Dict]:

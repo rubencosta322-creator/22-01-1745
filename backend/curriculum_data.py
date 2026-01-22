@@ -1,3 +1,30 @@
+# ==================== IMAGE-BASED QUESTIONS ====================
+# These are "choose the correct image" questions
+# Format: Each level has 5 image questions (exercises 2, 4, 6, 8, 10)
+# 
+# Structure:
+# IMAGE_QUESTIONS = {
+#     "category_id": {
+#         level_number: [
+#             {
+#                 "title": "Question title",
+#                 "explanation": "What concept this tests",
+#                 "question": "Which image shows X?",
+#                 "question_image": "URL of image showing the scenario (optional)",
+#                 "options": ["image_url_A", "image_url_B", "image_url_C", "image_url_D"],
+#                 "correct_answer": 0,  # 0=A, 1=B, 2=C, 3=D
+#                 "feedback_correct": "Correct! This is X because...",
+#                 "feedback_wrong": "Not quite. The correct image shows..."
+#             },
+#             # ... 5 questions per level
+#         ]
+#     }
+# }
+#
+# TO EDIT: Replace the placeholder URLs with your actual chart images!
+# ==================================================================
+
+
 # ==================== COMPLETE CURRICULUM DATA ====================
 # Each category has 10 levels, each level has 10 exercises
 # Format: (Title, Explanation, Question, [Option A, B, C, D], correct_answer_index)
